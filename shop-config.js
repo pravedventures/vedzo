@@ -34,38 +34,65 @@ window.VEDZO = {
   INSTAGRAM: 'https://www.instagram.com/praved_ventures/',
 
   categories: [
-    { id: 'gifts',  name: 'Gifts',      note: 'Handmade resin statues and gift boxes' },
-    { id: 'decor',  name: 'Home décor', note: 'Showpieces and figurines' },
-    { id: 'spices', name: 'Spices',     note: 'Coming later' }
+    { id: 'statues',      name: 'Statues & showpieces', note: 'Handmade resin figurines and décor' },
+    { id: 'return-gifts', name: 'Return gifts',         note: 'Keychains, magnets, coasters in packs' },
+    { id: 'hampers',      name: 'Hampers',              note: 'Festive and corporate gift boxes' },
+    { id: 'personalised', name: 'Personalised',         note: 'Names, dates or a photo set in resin' },
+    { id: 'spices',       name: 'Spices',               note: 'Coming later' }
   ],
 
   // price and mrp are in rupees. mrp is optional (shows as a struck-out price).
   // img is optional; without it the product shows a drawing (art: statue, gift, jar or mug).
   // sample: true marks a demo product: the shop shows a "preview" banner and won't take orders for it.
   // Delete sample: true for real products. inStock: false shows "Sold out".
+  // A category only shows on the shop once it has at least one product.
   products: [
     {
-      id: 'resin-statue', sample: true,
-      name: 'Handmade resin statue', category: 'gifts', price: 1499,
+      id: 'ganesha-figurine', sample: true,
+      name: 'Resin Ganesha figurine', category: 'statues', price: 1499,
       img: '', art: 'statue', bg: '#EFE8F7',
-      desc: 'A hand-poured epoxy resin statue, finished by hand. Every piece is one of a kind, so colours and patterns vary slightly.',
-      details: ['Handmade epoxy resin', 'About 20 cm tall', 'Gift-wrapped on request'],
+      desc: 'A hand-poured resin Ganesha, finished by hand in Kerala. A favourite for housewarmings and Diwali. Each piece is slightly different.',
+      details: ['Handmade epoxy resin', 'About 15 cm tall', 'Packed in a rigid gift box'],
       razorpay: ''
     },
     {
-      id: 'resin-figurine', sample: true,
-      name: 'Resin figurine showpiece', category: 'decor', price: 899,
-      img: '', art: 'statue', bg: '#DCE7EA',
-      desc: 'A small resin figurine for a shelf, desk or entrance table.',
-      details: ['Handmade epoxy resin', 'About 12 cm tall', 'Wipe clean with a dry cloth'],
+      id: 'kathakali-showpiece', sample: true,
+      name: 'Kathakali face showpiece', category: 'statues', price: 1799,
+      img: '', art: 'statue', bg: '#FBEBD3',
+      desc: 'A Kathakali face in handmade resin, a little piece of Kerala for a shelf or desk.',
+      details: ['Handmade epoxy resin', 'About 18 cm tall', 'Packed in a rigid gift box'],
       razorpay: ''
     },
     {
-      id: 'thank-you-box', sample: true,
-      name: 'Thank-you gift box', category: 'gifts', price: 799,
+      id: 'ocean-paperweight', sample: true,
+      name: 'Ocean resin paperweight', category: 'statues', price: 699,
+      img: '', art: 'jar', bg: '#DCE7EA',
+      desc: 'Waves of blue and white set in clear resin. Desk décor and an easy corporate gift.',
+      details: ['Handmade epoxy resin', 'About 8 cm across', 'Gift-wrapped on request'],
+      razorpay: ''
+    },
+    {
+      id: 'keychains-10', sample: true,
+      name: 'Mini resin keychains, pack of 10', category: 'return-gifts', price: 899,
+      img: '', art: 'gift', bg: '#E2F1E7',
+      desc: 'Small handmade resin keychains for birthday, wedding and housewarming return gifts. Packs of 25 and 50 on request.',
+      details: ['10 keychains, mixed colours', 'Individually bagged', 'Bulk packs on request'],
+      razorpay: ''
+    },
+    {
+      id: 'festive-box', sample: true,
+      name: 'Festive gift box', category: 'hampers', price: 1299,
       img: '', art: 'gift', bg: '#FBEBD3',
-      desc: 'A wrapped gift box with a small resin keepsake and a handwritten note, ready to send.',
-      details: ['Resin keepsake inside', 'Handwritten note included', 'Ships wrapped'],
+      desc: 'A small resin figurine, a candle, a coaster and a card, packed and ready to give.',
+      details: ['Resin figurine, candle, coaster, card', 'Ships wrapped', 'Corporate orders welcome'],
+      razorpay: ''
+    },
+    {
+      id: 'name-keepsake', sample: true,
+      name: 'Name keepsake in resin', category: 'personalised', price: 999,
+      img: '', art: 'box', bg: '#EFE8F7',
+      desc: 'A name, initials or a date set in resin. Made to order, so it takes a little longer to dispatch. Add the text in the order note.',
+      details: ['Made to order', 'Your text in the order note', 'Dispatch in 7 to 10 days'],
       razorpay: ''
     }
   ]
