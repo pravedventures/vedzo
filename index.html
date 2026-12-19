@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vedzo by PraVed · Picked for you. Delivered to you.</title>
+<meta name="description" content="Vedzo is the online store of PraVed Ventures: hand-picked everyday favourites, ordered in a few taps and delivered to your door.">
+<meta name="theme-color" content="#7B5EA7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vedzo by PraVed">
+<meta property="og:title" content="Vedzo by PraVed · Picked for you. Delivered to you.">
+<meta property="og:description" content="Hand-picked everyday favourites from the online store of PraVed Ventures.">
+<meta property="og:image" content="https://vedzo.praved.co.in/img/og-vedzo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pur:#7B5EA7;--pur-d:#5E4585;--pur-l:#EFE8F7;--teal:#0F3D47;--gold:#E0A458;--cream:#F6F1E7;--card:#fff;--ink:#0F3D47;--mute:#56676c;--line:#e4dccb;--ok:#1f8f4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:8px 12px;border-radius:8px}
+
+/* PraVed family strip */
+.fam-bar{background:var(--teal);color:#F4EBDD;font-size:14px}
+.fam-bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;flex-wrap:wrap}
+.fam-bar a{color:#F4EBDD;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:4px 0}
+.fam-bar a:hover{color:var(--gold)}
+.fam-bar img{height:22px;width:auto}
+
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:18px;min-height:70px}
+.logo{display:block;flex:none}.logo img{height:46px;width:auto;display:block}
+nav{display:flex;gap:4px;margin-left:12px}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:999px}
+nav a:hover,nav a[aria-current]{background:var(--pur-l);color:var(--pur-d)}
+.bag-btn{margin-left:auto;position:relative;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--pur);color:#fff;text-decoration:none;font-weight:700}
+.bag-btn i{font-style:normal;background:var(--gold);color:var(--teal);min-width:22px;height:22px;border-radius:11px;font-size:13px;display:grid;place-items:center;padding:0 6px}
+
+.preview{background:#FBEBD3;border-bottom:1px solid #f0d9b0;font-size:14px;text-align:center;padding:8px 16px}
+
+.view{display:none}.view.on{display:block}
+section{padding:56px 0;scroll-margin-top:60px}
+h1,h2,h3{line-height:1.1;margin:0 0 10px}
+h2{font:700 clamp(26px,4vw,38px)/1.1 Roboto,sans-serif}
+.sub{color:var(--mute);margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Roboto,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;background:var(--pur);color:#fff}
+.btn:hover{background:var(--pur-d)}
+.btn.gold{background:var(--gold);color:var(--teal)}
+.btn.ghost{background:none;border-color:currentColor;color:inherit}
+.btn.wa{background:var(--ok);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.full{width:100%}
+
+.hero{background:var(--pur);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center;padding-top:52px;padding-bottom:52px}
+.hero h1{font:900 clamp(38px,6vw,62px)/1.03 Roboto,sans-serif;letter-spacing:-.5px;margin-bottom:16px}
+.hero p{font-size:19px;font-weight:300;max-width:36ch;margin:0 0 26px;color:#F4EBDD}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.disc{aspect-ratio:1;max-width:380px;width:100%;justify-self:center;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,255,255,.14)}
+.disc img{width:78%;height:auto}
+
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.cats button{font:500 15px Roboto,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.p{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.p a.cover{text-decoration:none;color:inherit;display:flex;flex-direction:column;flex:1}
+.pic{aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic svg{width:52%;height:52%}
+.p .tx{padding:14px 16px 6px;display:flex;flex-direction:column;gap:2px;flex:1}
+.tag{font-size:13px;color:var(--pur);font-weight:500}
+.nm{font-weight:500;font-size:17px}
+.price{font-weight:700;font-size:19px}
+.price s{font-weight:400;font-size:.8em;color:var(--mute);margin-left:6px}
+.p .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 16px}
+.add{min-width:44px;height:44px;border-radius:999px;border:0;background:var(--pur);color:#fff;font:700 15px Roboto,sans-serif;padding:0 16px;cursor:pointer}
+.add:hover{background:var(--pur-d)}
+.sample{position:absolute;top:12px;left:12px;background:#fff;color:var(--teal);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.empty{color:var(--mute)}
+
+.how{background:var(--teal);color:#F4EBDD}
+.how h2{color:#fff}.how .sub{color:#b9cacd}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.st{background:rgba(255,255,255,.07);border-radius:20px;padding:24px}
+.st b{display:block;font-size:21px;color:#fff;margin:14px 0 4px}
+.st em{font-style:normal;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#A68BD8;color:var(--teal);font-weight:900;font-size:21px}
+
+.family{background:#fff;border-top:1px solid var(--line)}
+.family .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+.family img{height:70px;width:auto}
+.family p{margin:0;color:var(--mute)}
+
+/* product page */
+.crumb{font-size:14px;color:var(--mute);margin-bottom:18px}.crumb a{color:var(--pur)}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.pd .pic{border-radius:24px;border:1px solid var(--line)}
+.pd h1{font:700 clamp(28px,4vw,40px)/1.1 Roboto,sans-serif;margin:6px 0 10px}
+.pd .price{font-size:26px;margin-bottom:14px}
+.pd ul{padding-left:20px;margin:16px 0}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:#fff;margin:6px 0 18px}
+.qty button{width:46px;height:46px;border:0;background:none;font:700 22px Roboto;color:var(--ink);cursor:pointer;border-radius:999px}
+.qty output{min-width:36px;text-align:center;font-weight:700;font-size:18px}
+.buy{display:grid;gap:12px;max-width:420px}
+.paynote{font-size:14px;color:var(--mute);margin-top:14px;max-width:46ch}
+.rzp form{margin:0}
+
+/* bag */
+.bag{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
+.line .pic{border-radius:12px;width:72px}
+.line .qty{margin:6px 0 0}.line .qty button{width:38px;height:38px;font-size:18px}
+.rm{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;min-height:44px}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:6px 0 4px}
+form.co{display:grid;gap:12px;margin-top:16px}
+form.co label{display:grid;gap:4px;font-size:14px;font-weight:500}
+form.co input,form.co textarea{font:16px Roboto,sans-serif;padding:12px 14px;border:1.5px solid #cfc6b4;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+form.co textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.done{background:#E2F1E7;border:1px solid #bfe0cc;border-radius:20px;padding:22px;margin-top:18px}
+.done h3{font-size:22px}
+.upi{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.upi img{width:160px;height:160px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line)}
+code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:15px}
+
+/* help */
+.help{max-width:780px}
+.help h2{font-size:26px;margin-top:34px}
+.help .toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.help .toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+
+footer{background:var(--teal);color:#cfdcde;padding:44px 0 30px;font-size:15px}
+footer .w{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:#cfdcde;text-decoration:none}footer a:hover{color:var(--gold)}
+footer .badge{width:64px;height:64px;border-radius:14px;background:#fff;padding:4px}
+footer .praved img{height:44px;width:auto;margin-top:6px}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:13px;color:#a9bcc0}
+
+@media(max-width:900px){
+ nav{display:none}
+ .hero .w,.pd,.bag{grid-template-columns:minmax(0,1fr)}
+ .disc{max-width:260px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .family .w{grid-template-columns:minmax(0,1fr)}
+ footer .w{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .logo img{height:38px}
+ .bag-btn span{display:none}.bag-btn{padding:0 14px}
+ .fam-bar .w>span{display:none}
+ .p .row{flex-direction:column;align-items:stretch}
+ .two{grid-template-columns:1fr}
+ footer .w{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="fam-bar"><div class="w">
+ <a id="to-praved" href="https://praved.co.in/"><img src="img/praved-light.svg" alt=""><span>A PraVed Ventures brand · Visit praved.co.in</span></a>
+ <span>Picked for you. Delivered to you.</span>
+</div></div>
+
+<header><div class="w">
+ <a class="logo" href="#/" aria-label="Vedzo home"><img src="img/vedzo-logo.svg" alt="Vedzo by PraVed"></a>
+ <nav aria-label="Shop">
+  <a href="#/" data-nav="home">Shop</a>
+  <a href="#/help" data-nav="help">How to order</a>
+  <a href="#/help/contact" data-nav="contact">Contact</a>
+ </nav>
+ <a class="bag-btn" href="#/bag" aria-label="Your bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><i id="bag-n">0</i></a>
+</div></header>
+
+<div class="preview" id="preview" hidden>Preview: the products shown are samples. The Vedzo shop opens soon.</div>
+
+<main id="main">
+
+<!-- HOME -->
+<div class="view" data-view="home">
+ <div class="hero"><div class="w">
+  <div>
+   <h1>Picked for you.<br>Delivered to you.</h1>
+   <p>Hand-picked everyday favourites from Vedzo, the online store of PraVed. Order in a few taps and we bring it to your door.</p>
+   <div class="row"><a class="btn gold" href="#shop" data-scroll>Start shopping</a><a class="btn ghost" href="#/help">How ordering works</a></div>
+  </div>
+  <div class="disc"><img src="img/vedzo-badge.png" alt="Vedzo by PraVed badge" width="512" height="512"></div>
+ </div></div>
+
+ <section id="shop"><div class="w">
+  <h2>Shop Vedzo</h2>
+  <p class="sub">Handmade gifts and home décor, chosen with care.</p>
+  <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid"></div>
+ </div></section>
+
+ <section class="how"><div class="w">
+  <h2>How Vedzo works</h2>
+  <p class="sub">Three steps from tap to door.</p>
+  <div class="steps" id="steps"></div>
+ </div></section>
+
+ <section class="family"><div class="w">
+  <a href="https://praved.co.in/" class="to-main"><img src="img/praved-dark.svg" alt="PraVed Ventures"></a>
+  <div><h3>Vedzo is the V in PraVed</h3><p>Vedzo is one of six businesses from PraVed Ventures: Pick &amp; Go, Rally Turf, A Nest, Vedzo, The Eatery and Diner on Wheels. One name. Many worlds.</p></div>
+  <a class="btn ghost" href="https://praved.co.in/#ventures" data-main="#ventures">Meet the PraVed family</a>
+ </div></section>
+</div>
+
+<!-- PRODUCT -->
+<div class="view" data-view="product"><section><div class="w" id="pd"></div></section></div>
+
+<!-- BAG -->
+<div class="view" data-view="bag"><section><div class="w">
+ <h2>Your bag</h2>
+ <div id="bag"></div>
+</div></section></div>
+
+<!-- HELP -->
+<div class="view" data-view="help"><section><div class="w help">
+ <h1 style="font-size:clamp(30px,4.5vw,44px)">Help and shop policies</h1>
+ <div class="toc"><a href="#/help/ordering">Ordering and payment</a><a href="#/help/delivery">Delivery</a><a href="#/help/returns">Returns and refunds</a><a href="#/help/privacy">Privacy</a><a href="#/help/terms">Terms</a><a href="#/help/contact">Contact</a></div>
+
+ <h2 id="h-ordering">Ordering and payment</h2>
+ <p>Add what you like to your bag, fill in your delivery details and send us the order <span class="wa-only">on WhatsApp or </span>by email. We reply to confirm that everything is in stock, the delivery charge and the expected delivery date.</p>
+ <p id="pay-help">Once we confirm, you pay by UPI using any UPI app (Google Pay, PhonePe, Paytm or your bank's app). We start packing as soon as the payment reaches us, and we send you a receipt.</p>
+ <p>We never ask for your card details, UPI PIN or OTP. Nobody from Vedzo will ever ask for them.</p>
+
+ <h2 id="h-delivery">Delivery</h2>
+ <p>We deliver across India through trusted courier partners. The delivery charge and expected date depend on your pincode, and we confirm both before you pay. Once your order ships, we send you the tracking details.</p>
+
+ <h2 id="h-returns">Returns and refunds</h2>
+ <p>If an item arrives damaged, wrong or missing, tell us within 48 hours of delivery with a photo of the parcel and the item, and we will replace it or refund you in full. Handmade pieces vary slightly from the photos; that isn't a defect. Food items can't be returned once opened, for hygiene reasons. Refunds go back to the account you paid from within 5 to 7 working days of approval.</p>
+ <p>You can cancel an order any time before it ships for a full refund.</p>
+
+ <h2 id="h-privacy">Privacy</h2>
+ <p>We use your name, phone number, email and address only to deliver your order and to talk to you about it. We share your address only with the courier that delivers it. We don't sell your details or send you marketing unless you ask for it. This site does not use tracking cookies; your bag is saved only in your own browser. To see or delete the details we hold about you, email us.</p>
+
+ <h2 id="h-terms">Terms</h2>
+ <p>Vedzo is run by PraVed Ventures. Prices are in Indian rupees and include taxes unless we say otherwise; delivery is charged separately. Product photos are for illustration and items may vary slightly. An order is accepted once we confirm it and receive payment. If we can't fulfil an order after you have paid, we refund you in full. These terms are governed by the laws of India.</p>
+
+ <h2 id="h-contact">Contact</h2>
+ <p>Email: <a id="c-mail" href="mailto:info@praved.co.in">info@praved.co.in</a><span class="wa-only"><br>WhatsApp: <a id="c-wa" href="#"></a></span><br>Instagram: <a href="https://www.instagram.com/praved_ventures/">@praved_ventures</a></p>
+ <p>PraVed Ventures, Door No. 1297/2, Ground Floor (Shop), Ward No. 29, Kizhuthally, Thazhe Chovva P.O., Elayavoor, Kannur, Kerala 670018</p>
+ <p>We usually reply within one working day.</p>
+</div></section></div>
+
+</main>
+
+<footer><div class="w">
+ <div>
+  <img class="badge" src="img/favicon.png" alt="Vedzo">
+  <p>Vedzo by PraVed. Hand-picked everyday favourites, delivered to your door.</p>
+ </div>
+ <div><h4>Shop</h4><ul><li><a href="#/">All products</a></li><li><a href="#/bag">Your bag</a></li><li><a href="#/help">How to order</a></li></ul></div>
+ <div><h4>Help</h4><ul><li><a href="#/help/delivery">Delivery</a></li><li><a href="#/help/returns">Returns and refunds</a></li><li><a href="#/help/privacy">Privacy</a></li><li><a href="#/help/terms">Terms</a></li><li><a href="#/help/contact">Contact</a></li></ul></div>
+ <div class="praved"><h4>Part of PraVed Ventures</h4><ul><li><a href="https://praved.co.in/">praved.co.in</a></li><li><a href="https://praved.co.in/#ventures" data-main="#ventures">Our ventures</a></li><li><a href="https://praved.co.in/#about" data-main="#about">About PraVed</a></li><li><a href="mailto:info@praved.co.in" class="f-mail">info@praved.co.in</a></li></ul><a href="https://praved.co.in/" class="to-main"><img src="img/praved-light.svg" alt="PraVed Ventures"></a></div>
+ <div class="legal">© 2026 PraVed Ventures · Vedzo is a brand of PraVed Ventures. One name. Many worlds.</div>
+</div></footer>
+
+<script src="shop-config.js"></script>
+<script>
+{
+const C=window.VEDZO, P=C.products, $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
+const byId=id=>P.find(p=>p.id===id);
+const cat=id=>C.categories.find(c=>c.id===id)||{name:''};
+const RZP=C.PAYMENT_MODE==='razorpay';
+const usesRzp=p=>RZP&&p.razorpay&&!p.sample;
+const ART={
+ mug:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="26" width="50" height="56" rx="8" fill="#7B5EA7"/><path d="M68 40h8a10 10 0 0 1 0 20h-8" fill="none" stroke="#7B5EA7" stroke-width="7"/><rect x="18" y="26" width="50" height="10" rx="5" fill="#A68BD8"/></svg>',
+ jar:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="14" width="40" height="14" rx="4" fill="#0F3D47"/><rect x="24" y="28" width="52" height="60" rx="12" fill="#E0A458"/><rect x="32" y="46" width="36" height="20" rx="4" fill="#F6F1E7"/></svg>',
+ candle:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12c8 10 8 18 0 22c-8-4-8-12 0-22z" fill="#E0A458"/><rect x="47" y="34" width="6" height="8" fill="#0F3D47"/><rect x="28" y="42" width="44" height="46" rx="8" fill="#3D8B5A"/><rect x="28" y="42" width="44" height="8" rx="4" fill="#5EB480"/></svg>',
+ gift:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="40" width="64" height="46" rx="6" fill="#0F3D47"/><rect x="14" y="28" width="72" height="16" rx="5" fill="#123E48"/><rect x="46" y="28" width="8" height="58" fill="#E0A458"/><path d="M50 28c-14-16-26-4-14 0zM50 28c14-16 26-4 14 0z" fill="#E0A458"/></svg>',
+ statue:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="26" y="80" width="48" height="10" rx="4" fill="#0F3D47"/><path d="M50 14c9 0 14 7 14 15s-5 13-9 15c10 4 15 14 15 36H30c0-22 5-32 15-36c-4-2-9-7-9-15s5-15 14-15z" fill="#7B5EA7"/><path d="M44 50c6 6 12 6 18 0" stroke="#A68BD8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="58" cy="26" r="4" fill="#E0A458"/></svg>',
+ box:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="6" fill="#7B5EA7"/><path d="M20 42h60" stroke="#A68BD8" stroke-width="6"/></svg>'};
+const pic=p=>`<div class="pic" style="background:${esc(p.bg||'#EFE8F7')}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:(ART[p.art]||ART.box)}</div>`;
+const priceHtml=p=>`${rs(p.price)}${p.mrp&&p.mrp>p.price?`<s>${rs(p.mrp)}</s>`:''}`;
+
+if(C.EMAIL)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+C.EMAIL;if(a.textContent.includes('@'))a.textContent=C.EMAIL});
+if(C.PHONE){const nice='+'+C.PHONE.slice(0,2)+' '+C.PHONE.slice(2,7)+' '+C.PHONE.slice(7);$('c-wa').href='https://wa.me/'+C.PHONE;$('c-wa').textContent=nice}
+else document.querySelectorAll('.wa-only').forEach(e=>e.hidden=true);
+if(P.some(p=>p.sample))$('preview').hidden=false;
+if(C.UPI_ID)$('pay-help').textContent='Once we confirm, you pay by UPI to '+C.UPI_ID+' ('+C.UPI_NAME+') using any UPI app (Google Pay, PhonePe, Paytm or your bank\'s app). We start packing as soon as the payment reaches us, and we send you a receipt.';
+if(RZP)$('pay-help').textContent='Products with a "Buy now" button take you to a secure Razorpay checkout, where you can pay by UPI, card, net banking or wallet. You get a receipt by email straight away. For anything else, send us your order and we reply with a payment link.';
+
+/* bag, saved in this browser */
+let bag={};try{bag=JSON.parse(localStorage.getItem('vedzo-bag')||'{}')}catch(e){}
+const save=()=>{for(const k in bag)if(!byId(k)||bag[k]<1||byId(k).sample)delete bag[k];localStorage.setItem('vedzo-bag',JSON.stringify(bag));$('bag-n').textContent=Object.values(bag).reduce((a,b)=>a+b,0)};
+save();
+const addToBag=(id,q=1)=>{bag[id]=Math.min(20,(bag[id]||0)+q);save()};
+
+/* home */
+let filter='all';
+function renderHome(){
+ $('cats').innerHTML=[{id:'all',name:'All'}].concat(C.categories.filter(c=>P.some(p=>p.category===c.id))).map(c=>`<button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id===filter}">${esc(c.name)}</button>`).join('');
+ const list=P.filter(p=>filter==='all'||p.category===filter);
+ $('grid').innerHTML=list.length?list.map(p=>`<div class="p">
+  ${p.sample?'<span class="sample">Sample</span>':''}
+  <a class="cover" href="#/p/${esc(p.id)}">${pic(p)}<div class="tx"><span class="tag">${esc(cat(p.category).name)}</span><span class="nm">${esc(p.name)}</span></div></a>
+  <div class="row"><span class="price">${priceHtml(p)}</span>${p.sample?'':p.inStock===false?'<span class="tag">Sold out</span>':usesRzp(p)?`<a class="add" href="#/p/${esc(p.id)}" style="display:inline-grid;place-items:center;text-decoration:none">Buy now</a>`:`<button class="add" type="button" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to bag">Add</button>`}</div>
+ </div>`).join(''):'<p class="empty">New products are coming soon.</p>';
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;filter=b.dataset.cat;renderHome()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;addToBag(b.dataset.add);b.textContent='Added ✓';setTimeout(()=>b.textContent='Add',1400)});
+$('steps').innerHTML=[['Pick','Browse a short, hand-picked range and add what you like to your bag.'],['Order',RZP?'Pay securely in a few taps by UPI, card or net banking.':'Send us your order'+(C.PHONE?' on WhatsApp or':' by')+' email. We confirm it and you pay by UPI.'],['Delivered','We pack it with care and send it to your door, with tracking.']].map(([a,b],i)=>`<div class="st"><em>${i+1}</em><b>${a}</b>${b}</div>`).join('');
+
+/* product page */
+function renderProduct(id){
+ const p=byId(id);
+ if(!p){$('pd').innerHTML='<h2>Product not found</h2><p><a href="#/">Back to the shop</a></p>';return}
+ document.title=p.name+' · Vedzo by PraVed';
+ let buy;
+ if(p.sample)buy='<button class="btn full" disabled>Sample product, not for sale yet</button>';
+ else if(p.inStock===false)buy='<button class="btn full" disabled>Sold out</button>';
+ else if(usesRzp(p))buy='<div class="rzp" id="rzp"></div>';
+ else buy=`<div class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One less">−</button><output id="q">1</output><button type="button" data-q="1" aria-label="One more">+</button></div>
+  <button class="btn full" id="buy-now">Buy now</button><button class="btn ghost full" id="add-bag">Add to bag</button>`;
+ $('pd').innerHTML=`<div class="crumb"><a href="#/">Shop</a> / ${esc(cat(p.category).name)}</div>
+ <div class="pd">${pic(p)}<div>
+  <span class="tag">${esc(cat(p.category).name)}</span>
+  <h1>${esc(p.name)}</h1>
+  <div class="price">${priceHtml(p)}</div>
+  <p>${esc(p.desc)}</p>
+  ${p.details&&p.details.length?`<ul>${p.details.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
+  <div class="buy">${buy}</div>
+  <p class="paynote">${usesRzp(p)?'Secure checkout by Razorpay: UPI, cards, net banking and wallets.':'You send us the order'+(C.PHONE?' on WhatsApp or':' by')+' email, we confirm stock and delivery, and you pay by UPI.'} ${esc(C.DELIVERY_NOTE)}</p>
+ </div></div>`;
+ if(usesRzp(p)){
+  const r=String(p.razorpay);
+  if(/^https?:\/\//.test(r))$('rzp').innerHTML=`<a class="btn full" href="${esc(r)}" rel="noopener">Buy now</a>`;
+  else{const f=document.createElement('form'),s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/payment-button.js';s.dataset.payment_button_id=r;s.async=true;f.appendChild(s);$('rzp').appendChild(f)}
+ }
+ let q=1;
+ $('pd').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=Math.max(1,Math.min(20,q+Number(b.dataset.q)));$('q').textContent=q});
+ if($('buy-now'))$('buy-now').onclick=()=>{addToBag(p.id,q);location.hash='#/bag'};
+ if($('add-bag'))$('add-bag').onclick=()=>{addToBag(p.id,q);$('add-bag').textContent='Added to bag ✓';setTimeout(()=>$('add-bag').textContent='Add to bag',1500)};
+}
+
+/* bag and order */
+let lastOrder=null;
+function renderBag(){
+ const lines=Object.entries(bag).map(([id,q])=>({p:byId(id),q})).filter(l=>l.p);
+ if(lastOrder){$('bag').innerHTML=lastOrder;return}
+ if(!lines.length){$('bag').innerHTML='<p class="empty">Your bag is empty.</p><p><a class="btn" href="#/">Start shopping</a></p>';return}
+ const total=lines.reduce((a,l)=>a+l.p.price*l.q,0);
+ const saved=JSON.parse(localStorage.getItem('vedzo-me')||'{}');
+ $('bag').innerHTML=`<div class="bag"><div>${lines.map(l=>`<div class="line">${pic(l.p)}<div><a href="#/p/${esc(l.p.id)}" class="nm" style="text-decoration:none">${esc(l.p.name)}</a><div>${rs(l.p.price)} each</div>
+  <div class="qty" role="group" aria-label="Quantity of ${esc(l.p.name)}"><button type="button" data-bq="-1" data-id="${esc(l.p.id)}" aria-label="One less">−</button><output>${l.q}</output><button type="button" data-bq="1" data-id="${esc(l.p.id)}" aria-label="One more">+</button></div></div>
+  <div style="text-align:right"><div class="price">${rs(l.p.price*l.q)}</div><button class="rm" type="button" data-rm="${esc(l.p.id)}">Remove</button></div></div>`).join('')}
+  <p><a href="#/">← Keep shopping</a></p></div>
+ <div class="box">
+  <div class="sum"><span>Items total</span><span>${rs(total)}</span></div>
+  <p style="margin:0;color:var(--mute);font-size:14px">${esc(C.DELIVERY_NOTE)}</p>
+  <form class="co" id="co" novalidate>
+   <label>Your name<input name="name" autocomplete="name" required value="${esc(saved.name)}"></label>
+   <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(saved.phone)}"></label>
+   <label>Delivery address<textarea name="addr" autocomplete="street-address" required>${esc(saved.addr)}</textarea></label>
+   <div class="two"><label>City<input name="city" autocomplete="address-level2" required value="${esc(saved.city)}"></label><label>Pincode<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required value="${esc(saved.pin)}"></label></div>
+   <label>Note (optional)<input name="note" placeholder="Gift message, delivery time..."></label>
+   <p id="co-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p>
+   ${C.PHONE?'<button class="btn wa full" type="submit" value="wa">Send order on WhatsApp</button><button class="btn ghost full" type="submit" value="mail">Send order by email</button>':'<button class="btn full" type="submit" value="mail">Send order by email</button>'}
+   <p style="margin:0;font-size:13px;color:var(--mute)">We reply to confirm your order before you pay. See our <a href="#/help/delivery">delivery</a> and <a href="#/help/returns">returns</a> policies.</p>
+  </form>
+ </div></div>`;
+ $('bag').querySelectorAll('[data-bq]').forEach(b=>b.onclick=()=>{bag[b.dataset.id]=Math.min(20,bag[b.dataset.id]+Number(b.dataset.bq));save();renderBag()});
+ $('bag').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{delete bag[b.dataset.rm];save();renderBag()});
+ $('co').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,d=Object.fromEntries(new FormData(f));
+  const miss=['name','phone','addr','city','pin'].filter(k=>!String(d[k]||'').trim());
+  if(miss.length||!/^\d{6}$/.test(d.pin.trim())){$('co-err').textContent=miss.length?'Please fill in your name, mobile number, address, city and pincode.':'Please enter a 6-digit pincode.';f.elements[miss[0]||'pin'].focus();return}
+  localStorage.setItem('vedzo-me',JSON.stringify({name:d.name,phone:d.phone,addr:d.addr,city:d.city,pin:d.pin}));
+  const t=new Date(),ref='VZ-'+String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const text=`Hello Vedzo, I'd like to order (ref ${ref}):\n\n`+lines.map(l=>`• ${l.p.name} × ${l.q} = ${rs(l.p.price*l.q)}`).join('\n')+`\n\nItems total: ${rs(total)} (plus delivery)\n\nName: ${d.name}\nMobile: ${d.phone}\nAddress: ${d.addr}, ${d.city} ${d.pin}`+(d.note?`\nNote: ${d.note}`:'')+'\n\nPlease confirm the delivery charge and how to pay.';
+  const via=(e.submitter&&e.submitter.value)||'mail';
+  const url=via==='wa'?'https://wa.me/'+C.PHONE+'?text='+encodeURIComponent(text):'mailto:'+C.EMAIL+'?subject='+encodeURIComponent('Vedzo order '+ref)+'&body='+encodeURIComponent(text);
+  const upiLink=C.UPI_ID?'upi://pay?'+new URLSearchParams({pa:C.UPI_ID,pn:C.UPI_NAME,cu:'INR',tn:'Vedzo '+ref}).toString():'';
+  lastOrder=`<div class="done"><h3>Thank you, ${esc(d.name.split(' ')[0])}! Your order is ready to send.</h3>
+   <p>Your ${via==='wa'?'WhatsApp':'email app'} should have opened with the order filled in. Please press <b>Send</b> there. Your order reference is <code>${ref}</code>.</p>
+   <p><a class="btn ${via==='wa'?'wa':''}" href="${esc(url)}">${via==='wa'?'Open WhatsApp again':'Open email again'}</a></p>
+   <p style="font-size:14px">Email app didn't open? Send the details to <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a> with the reference above.</p>
+   <h3 style="margin-top:20px">What happens next</h3>
+   <p>We reply to confirm stock, the delivery charge and the final amount. ${C.UPI_ID?'Then pay that amount by UPI:':'With it we send you the UPI payment details.'}</p>
+   ${C.UPI_ID?`<div class="upi">${C.UPI_QR?`<img src="${esc(C.UPI_QR)}" alt="UPI QR code for ${esc(C.UPI_NAME)}">`:''}<div><div>UPI ID: <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)}</div><p><a class="btn ghost" href="${esc(upiLink)}">Open my UPI app</a></p></div></div>`:''}
+   <p style="font-size:14px;color:var(--mute)">We will never ask for your UPI PIN, OTP or card details.</p>
+   <p><a href="#/" data-new>Back to the shop</a></p></div>`;
+  bag={};save();
+  $('bag').innerHTML=lastOrder;
+  location.href=url;
+ });
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-new]'))lastOrder=null});
+
+/* routes: #/  #/p/<id>  #/bag  #/help[/section] */
+function route(){
+ const h=location.hash.replace(/^#\/?/,''),[a,b]=h.split('/');
+ let v='home';
+ if(a==='p')v='product';else if(a==='bag')v='bag';else if(a==='help')v='help';
+ const anchor=a&&!['p','bag','help'].includes(a)&&document.getElementById(a);/* in-page anchor like #shop */
+ if(anchor&&document.querySelector('[data-view="home"].on'))return;
+ document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ document.querySelectorAll('[data-nav]').forEach(n=>{const on=(n.dataset.nav===v&&!(v==='help'&&b==='contact'))||(n.dataset.nav==='contact'&&v==='help'&&b==='contact');on?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
+ document.title='Vedzo by PraVed · Picked for you. Delivered to you.';
+ if(v==='home')renderHome();
+ if(anchor){anchor.scrollIntoView();return}
+ if(v==='product')renderProduct(decodeURIComponent(b||''));
+ if(v==='bag')renderBag();
+ if(v==='help'&&b){const t=$('h-'+b);if(t){t.scrollIntoView();t.setAttribute('tabindex','-1');t.focus({preventScroll:true});return}}
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
