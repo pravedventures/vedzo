@@ -272,6 +272,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 <script src="shop-config.js"></script>
 <script>
 {
+const TEST=/[?&]test\b/.test(location.search);
+if(TEST)window.VEDZO.products.forEach(p=>{if(p.sample){p.sample=false;p.test=true}});
 const C=window.VEDZO, P=C.products, $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
@@ -293,12 +295,13 @@ if(C.EMAIL)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='m
 if(C.PHONE){const nice='+'+C.PHONE.slice(0,2)+' '+C.PHONE.slice(2,7)+' '+C.PHONE.slice(7);$('c-wa').href='https://wa.me/'+C.PHONE;$('c-wa').textContent=nice}
 else document.querySelectorAll('.wa-only').forEach(e=>e.hidden=true);
 if(P.some(p=>p.sample))$('preview').hidden=false;
+if(TEST){$('preview').hidden=false;$('preview').textContent='Test mode: sample products can be ordered here, and orders are marked TEST. Customers never see this.'}
 if(C.UPI_ID)$('pay-help').textContent='Once we confirm, you pay by UPI to '+C.UPI_ID+' ('+C.UPI_NAME+') using any UPI app (Google Pay, PhonePe, Paytm or your bank\'s app). We start packing as soon as the payment reaches us, and we send you a receipt.';
 if(RZP)$('pay-help').textContent='Products with a "Buy now" button take you to a secure Razorpay checkout, where you can pay by UPI, card, net banking or wallet. You get a receipt by email straight away. For anything else, send us your order and we reply with a payment link.';
 
 /* bag, saved in this browser */
-let bag={};try{bag=JSON.parse(localStorage.getItem('vedzo-bag')||'{}')}catch(e){}
-const save=()=>{for(const k in bag)if(!byId(k)||bag[k]<1||byId(k).sample)delete bag[k];localStorage.setItem('vedzo-bag',JSON.stringify(bag));$('bag-n').textContent=Object.values(bag).reduce((a,b)=>a+b,0)};
+let bag={};try{bag=JSON.parse(localStorage.getItem(TEST?'vedzo-test-bag':'vedzo-bag')||'{}')}catch(e){}
+const save=()=>{for(const k in bag)if(!byId(k)||bag[k]<1||byId(k).sample)delete bag[k];localStorage.setItem(TEST?'vedzo-test-bag':'vedzo-bag',JSON.stringify(bag));$('bag-n').textContent=Object.values(bag).reduce((a,b)=>a+b,0)};
 save();
 const addToBag=(id,q=1)=>{bag[id]=Math.min(20,(bag[id]||0)+q);save()};
 
@@ -384,9 +387,9 @@ function renderBag(){
   if(miss.length||!/^\d{6}$/.test(d.pin.trim())){$('co-err').textContent=miss.length?'Please fill in your name, mobile number, address, city and pincode.':'Please enter a 6-digit pincode.';f.elements[miss[0]||'pin'].focus();return}
   localStorage.setItem('vedzo-me',JSON.stringify({name:d.name,phone:d.phone,addr:d.addr,city:d.city,pin:d.pin}));
   const t=new Date(),ref='VZ-'+String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  const text=`Hello Vedzo, I'd like to order (ref ${ref}):\n\n`+lines.map(l=>`• ${l.p.name} × ${l.q} = ${rs(l.p.price*l.q)}`).join('\n')+`\n\nItems total: ${rs(total)} (plus delivery)\n\nName: ${d.name}\nMobile: ${d.phone}\nAddress: ${d.addr}, ${d.city} ${d.pin}`+(d.note?`\nNote: ${d.note}`:'')+'\n\nPlease confirm the delivery charge and how to pay.';
+  const text=(TEST?'*** TEST ORDER, please ignore ***\n':'')+`Hello Vedzo, I'd like to order (ref ${ref}):\n\n`+lines.map(l=>`• ${l.p.name} × ${l.q} = ${rs(l.p.price*l.q)}`).join('\n')+`\n\nItems total: ${rs(total)} (plus delivery)\n\nName: ${d.name}\nMobile: ${d.phone}\nAddress: ${d.addr}, ${d.city} ${d.pin}`+(d.note?`\nNote: ${d.note}`:'')+'\n\nPlease confirm the delivery charge and how to pay.';
   const via=(e.submitter&&e.submitter.value)||'mail';
-  const url=via==='wa'?'https://wa.me/'+C.PHONE+'?text='+encodeURIComponent(text):'mailto:'+C.EMAIL+'?subject='+encodeURIComponent('Vedzo order '+ref)+'&body='+encodeURIComponent(text);
+  const url=via==='wa'?'https://wa.me/'+C.PHONE+'?text='+encodeURIComponent(text):'mailto:'+C.EMAIL+'?subject='+encodeURIComponent((TEST?'TEST ':'')+'Vedzo order '+ref)+'&body='+encodeURIComponent(text);
   const upiLink=C.UPI_ID?'upi://pay?'+new URLSearchParams({pa:C.UPI_ID,pn:C.UPI_NAME,cu:'INR',tn:'Vedzo '+ref}).toString():'';
   lastOrder=`<div class="done"><h3>Thank you, ${esc(d.name.split(' ')[0])}! Your order is ready to send.</h3>
    <p>Your ${via==='wa'?'WhatsApp':'email app'} should have opened with the order filled in. Please press <b>Send</b> there. Your order reference is <code>${ref}</code>.</p>
