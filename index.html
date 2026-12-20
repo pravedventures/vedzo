@@ -344,7 +344,7 @@ const delFor=t=>(FREE&&t>=FREE)||(TEST&&Object.keys(bag).length&&Object.keys(bag
 $('del-fee').textContent=FEE?'Delivery is '+rs(FEE)+' per order anywhere in India'+(FREE?', and free on orders of '+rs(FREE)+' or more':'')+'. For a remote pincode or a large order we tell you before you pay if it costs more.':'';
 const upiPay=(amt,ref)=>C.UPI_ID?'upi://pay?'+new URLSearchParams({pa:C.UPI_ID,pn:C.UPI_NAME,am:Number(amt).toFixed(2),cu:'INR',tn:'Vedzo '+ref}).toString():'';
 /* calls the order script (ORDER_API) by JSONP */
-const api=(q)=>new Promise((ok,no)=>{if(!C.ORDER_API)return no(new Error('no api'));const cb='vz'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');const t=setTimeout(()=>{clean();no(new Error('timeout'))},12000);function clean(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=r=>{clean();ok(r)};s.onerror=()=>{clean();no(new Error('net'))};s.src=C.ORDER_API+(C.ORDER_API.includes('?')?'&':'?')+new URLSearchParams({...q,callback:cb});document.body.appendChild(s)});
+const api=(q)=>new Promise((ok,no)=>{if(!C.ORDER_API)return no(new Error('no api'));const cb='vz'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');const t=setTimeout(()=>{clean();no(new Error('timeout'))},25000);function clean(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=r=>{clean();ok(r)};s.onerror=()=>{clean();no(new Error('net'))};s.src=C.ORDER_API+(C.ORDER_API.includes('?')?'&':'?')+new URLSearchParams({...q,callback:cb});document.body.appendChild(s)});
 if(RZP)$('pay-help').textContent='Products with a "Buy now" button take you to a secure Razorpay checkout, where you can pay by UPI, card, net banking or wallet. You get a receipt by email straight away. For anything else, send us your order and we reply with a payment link.';
 
 /* bag, saved in this browser */
@@ -460,7 +460,8 @@ function renderBag(){
   const finish=html=>{lastOrder=html;bag={};save();$('bag').innerHTML=lastOrder};
   if(C.ORDER_API&&via==='mail'){
    const btn=e.submitter||f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Placing your order...';
-   api({action:'add',ref,name:d.name,phone:d.phone,addr:d.addr,city:d.city,pin:d.pin.trim(),note:d.note||'',delivery:FEE?del:0,test:TEST?'1':'0',items:JSON.stringify(lines.map(l=>({n:l.p.name,q:l.q,p:l.p.price})))})
+   const q={action:'add',ref,name:d.name,phone:d.phone,addr:d.addr,city:d.city,pin:d.pin.trim(),note:d.note||'',delivery:FEE?del:0,test:TEST?'1':'0',items:JSON.stringify(lines.map(l=>({n:l.p.name,q:l.q,p:l.p.price})))};
+   api(q).catch(()=>api(q))
     .then(r=>{if(!r||!r.ok)throw new Error(r&&r.error);finish(`<div class="done"><h3>Thank you, ${first}! We have your order.</h3>
      <p>Your order reference is <code>${ref}</code>. Please note it down or take a screenshot.</p>`+next);scrollTo(0,0)})
     .catch(()=>{finish(viaLink());location.href=url});
