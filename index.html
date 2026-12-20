@@ -130,6 +130,7 @@ form.co textarea{min-height:84px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .done{background:#E2F1E7;border:1px solid #bfe0cc;border-radius:20px;padding:22px;margin-top:18px}
 .done h3{font-size:22px}
+.steps{display:flex;gap:4px;list-style:none;padding:0;margin:0;font-size:12px}.steps li{flex:1;text-align:center;padding:6px 2px;border-radius:8px;background:#EEE9DF;color:var(--mute)}.steps li.on{background:#7B5EA7;color:#fff}
 .upi{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .upi img{width:160px;height:160px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line)}
 code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:15px}
@@ -193,6 +194,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
  <nav aria-label="Shop">
   <a href="#/" data-nav="home">Shop</a>
   <a href="#/help" data-nav="help">How to order</a>
+  <a href="#/track" data-nav="track">Track order</a>
   <a href="#/help/contact" data-nav="contact">Contact</a>
  </nav>
  <a class="bag-btn" href="#/bag" aria-label="Your bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><i id="bag-n">0</i></a>
@@ -248,20 +250,34 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 </div></section></div>
 
 <!-- HELP -->
+<div class="view" data-view="track"><section><div class="w" style="max-width:640px">
+ <h1 style="font-size:34px">Track my order</h1>
+ <p>Type the order reference we gave you (it looks like VZ-261220-AB12) and the mobile number you ordered with.</p>
+ <form class="co box" id="tr" novalidate>
+  <label>Order reference<input name="ref" autocomplete="off" autocapitalize="characters" placeholder="VZ-261220-AB12" required></label>
+  <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+  <p id="tr-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p>
+  <button class="btn full" type="submit">Show my order</button>
+ </form>
+ <div id="tr-out" aria-live="polite"></div>
+</div></section></div>
+
 <div class="view" data-view="help"><section><div class="w help">
  <h1 style="font-size:clamp(30px,4.5vw,44px)">Help and shop policies</h1>
- <div class="toc"><a href="#/help/ordering">Ordering and payment</a><a href="#/help/delivery">Delivery</a><a href="#/help/returns">Returns and refunds</a><a href="#/help/privacy">Privacy</a><a href="#/help/terms">Terms</a><a href="#/help/contact">Contact</a></div>
+ <div class="toc"><a href="#/help/ordering">Ordering and payment</a><a href="#/help/delivery">Delivery</a><a href="#/help/returns">Returns and refunds</a><a href="#/help/privacy">Privacy</a><a href="#/help/terms">Terms</a><a href="#/help/contact">Contact</a><a href="#/help/grievance">Grievance Officer</a></div>
 
  <h2 id="h-ordering">Ordering and payment</h2>
  <p>Add what you like to your bag, fill in your delivery details and send us the order <span class="wa-only">on WhatsApp or </span>by email. We reply to confirm that everything is in stock, the delivery charge and the expected delivery date.</p>
  <p id="pay-help">Once we confirm, you pay by UPI using any UPI app (Google Pay, PhonePe, Paytm or your bank's app). We start packing as soon as the payment reaches us, and we send you a receipt.</p>
- <p>We never ask for your card details, UPI PIN or OTP. Nobody from Vedzo will ever ask for them.</p>
+ <p>Pay only the exact total we confirm, only to the UPI ID shown on this website, and put your order reference in the payment note. You can see what you owe, and whether we have received it, on <a href="#/track">Track my order</a>.</p>
+ <p>We never ask for your card details, UPI PIN or OTP, and we never send you a UPI "collect" request. Nobody from Vedzo will ever ask for them. If someone does, don't pay, and email <a href="mailto:support@praved.co.in">support@praved.co.in</a>.</p>
 
  <h2 id="h-delivery">Delivery</h2>
- <p>We deliver across India through trusted courier partners. The delivery charge and expected date depend on your pincode, and we confirm both before you pay. Once your order ships, we send you the tracking details.</p>
+ <p>We deliver across India through trusted courier partners. The delivery charge and expected date depend on your pincode, and we confirm both before you pay. Once your order ships, the courier and tracking link appear on <a href="#/track">Track my order</a>.</p>
+ <p id="del-fee"></p>
 
  <h2 id="h-returns">Returns and refunds</h2>
- <p>If an item arrives damaged, wrong or missing, tell us within 48 hours of delivery with a photo of the parcel and the item, and we will replace it or refund you in full. Handmade pieces vary slightly from the photos; that isn't a defect. Food items can't be returned once opened, for hygiene reasons. Refunds go back to the account you paid from within 5 to 7 working days of approval.</p>
+ <p>If an item arrives damaged, wrong or missing, tell us within 48 hours of delivery and we will replace it or refund you in full. Please record a short video while you open the parcel, without cuts, starting with the sealed parcel and its label. We need that unboxing video, plus a photo of the item, for any breakage or missing-item claim, because resin pieces are fragile and the courier asks for it. Handmade pieces vary slightly from the photos; that isn't a defect. Food items can't be returned once opened, for hygiene reasons. Refunds go back by UPI to the account you paid from within 5 to 7 working days of approval, and the refund and its reference show on <a href="#/track">Track my order</a>.</p>
  <p>You can cancel an order any time before it ships for a full refund.</p>
 
  <h2 id="h-privacy">Privacy</h2>
@@ -274,6 +290,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
  <p>Email: <a id="c-mail" href="mailto:info@praved.co.in">info@praved.co.in</a><span class="wa-only"><br>WhatsApp: <a id="c-wa" href="#"></a></span><br>Instagram: <a href="https://www.instagram.com/praved_ventures/">@praved_ventures</a></p>
  <p>PraVed Ventures, Door No. 1297/2, Ground Floor (Shop), Ward No. 29, Kizhuthally, Thazhe Chovva P.O., Elayavoor, Kannur, Kerala 670018</p>
  <p>We usually reply within one working day.</p>
+ <h3 id="h-grievance" style="margin-top:22px">Grievance Officer</h3>
+ <p>If you are unhappy with how we handled an order, a refund or your personal data, write to our Grievance Officer: <b>Pranav C</b>, Founder, PraVed Ventures, at <a href="mailto:support@praved.co.in">support@praved.co.in</a>, with your order reference. We acknowledge every complaint within 48 hours and resolve it within one month, as the Consumer Protection (E-Commerce) Rules, 2020 require.</p>
 </div></section></div>
 
 </main>
@@ -283,8 +301,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
   <img class="badge" src="img/vedzo-logo-160.png" alt="Vedzo by PraVed">
   <p>Vedzo by PraVed. Handmade resin gifts from Kerala. Picked for you. Delivered to you.</p>
  </div>
- <div><h4>Shop</h4><ul><li><a href="#/">All products</a></li><li><a href="#/bag">Your bag</a></li><li><a href="#/help">How to order</a></li></ul></div>
- <div><h4>Help</h4><ul><li><a href="#/help/delivery">Delivery</a></li><li><a href="#/help/returns">Returns and refunds</a></li><li><a href="#/help/privacy">Privacy</a></li><li><a href="#/help/terms">Terms</a></li><li><a href="#/help/contact">Contact</a></li></ul></div>
+ <div><h4>Shop</h4><ul><li><a href="#/">All products</a></li><li><a href="#/bag">Your bag</a></li><li><a href="#/help">How to order</a></li><li><a href="#/track">Track my order</a></li></ul></div>
+ <div><h4>Help</h4><ul><li><a href="#/help/delivery">Delivery</a></li><li><a href="#/help/returns">Returns and refunds</a></li><li><a href="#/help/privacy">Privacy</a></li><li><a href="#/help/terms">Terms</a></li><li><a href="#/help/contact">Contact</a></li><li><a href="#/help/grievance">Grievance Officer</a></li></ul></div>
  <div class="praved"><h4>Part of PraVed Ventures</h4><ul><li><a href="https://praved.co.in/">praved.co.in</a></li><li><a href="https://praved.co.in/#ventures" data-main="#ventures">Our ventures</a></li><li><a href="https://praved.co.in/#about" data-main="#about">About PraVed</a></li><li><a href="mailto:info@praved.co.in" class="f-mail">info@praved.co.in</a></li></ul><a href="https://praved.co.in/" class="to-main"><img src="img/praved-light.svg" alt="PraVed Ventures"></a></div>
  <div class="legal">© 2026 PraVed Ventures · Vedzo is a brand of PraVed Ventures. One name. Many worlds.</div>
 </div></footer>
@@ -320,6 +338,12 @@ else document.querySelectorAll('.wa-only').forEach(e=>e.hidden=true);
 if(P.some(p=>p.sample))$('preview').hidden=false;
 if(TEST){$('preview').hidden=false;$('preview').textContent='Test mode: sample products can be ordered here, and orders are marked TEST. Customers never see this.'}
 if(C.UPI_ID)$('pay-help').textContent='Once we confirm, you pay by UPI to '+C.UPI_ID+' ('+C.UPI_NAME+') using any UPI app (Google Pay, PhonePe, Paytm or your bank\'s app). We start packing as soon as the payment reaches us, and we send you a receipt.';
+const FEE=Number(C.DELIVERY_FEE)||0,FREE=Number(C.FREE_DELIVERY_ABOVE)||0;
+const delFor=t=>FREE&&t>=FREE?0:FEE;
+$('del-fee').textContent=FEE?'Delivery is '+rs(FEE)+' per order anywhere in India'+(FREE?', and free on orders of '+rs(FREE)+' or more':'')+'. For a remote pincode or a large order we tell you before you pay if it costs more.':'';
+const upiPay=(amt,ref)=>C.UPI_ID?'upi://pay?'+new URLSearchParams({pa:C.UPI_ID,pn:C.UPI_NAME,am:Number(amt).toFixed(2),cu:'INR',tn:'Vedzo '+ref}).toString():'';
+/* calls the order script (ORDER_API) by JSONP */
+const api=(q)=>new Promise((ok,no)=>{if(!C.ORDER_API)return no(new Error('no api'));const cb='vz'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');const t=setTimeout(()=>{clean();no(new Error('timeout'))},12000);function clean(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=r=>{clean();ok(r)};s.onerror=()=>{clean();no(new Error('net'))};s.src=C.ORDER_API+(C.ORDER_API.includes('?')?'&':'?')+new URLSearchParams({...q,callback:cb});document.body.appendChild(s)});
 if(RZP)$('pay-help').textContent='Products with a "Buy now" button take you to a secure Razorpay checkout, where you can pay by UPI, card, net banking or wallet. You get a receipt by email straight away. For anything else, send us your order and we reply with a payment link.';
 
 /* bag, saved in this browser */
@@ -386,7 +410,7 @@ function renderBag(){
  const lines=Object.entries(bag).map(([id,q])=>({p:byId(id),q})).filter(l=>l.p);
  if(lastOrder){$('bag').innerHTML=lastOrder;return}
  if(!lines.length){$('bag').innerHTML='<p class="empty">Your bag is empty.</p><p><a class="btn" href="#/">Start shopping</a></p>';return}
- const total=lines.reduce((a,l)=>a+l.p.price*l.q,0);
+ const total=lines.reduce((a,l)=>a+l.p.price*l.q,0),del=delFor(total);
  const saved=JSON.parse(localStorage.getItem('vedzo-me')||'{}');
  $('bag').innerHTML=`<div class="bag"><div>${lines.map(l=>`<div class="line">${pic(l.p)}<div><a href="#/p/${esc(l.p.id)}" class="nm" style="text-decoration:none">${esc(l.p.name)}</a><div>${rs(l.p.price)} each</div>
   <div class="qty" role="group" aria-label="Quantity of ${esc(l.p.name)}"><button type="button" data-bq="-1" data-id="${esc(l.p.id)}" aria-label="One less">−</button><output>${l.q}</output><button type="button" data-bq="1" data-id="${esc(l.p.id)}" aria-label="One more">+</button></div></div>
@@ -394,7 +418,10 @@ function renderBag(){
   <p><a href="#/">← Keep shopping</a></p></div>
  <div class="box">
   <div class="sum"><span>Items total</span><span>${rs(total)}</span></div>
-  <p style="margin:0;color:var(--mute);font-size:14px">${esc(C.DELIVERY_NOTE)}</p>
+  ${FEE?`<div class="sum"><span>Delivery</span><span>${del?rs(del):'Free'}</span></div>
+  ${FREE&&!del?'':FREE?`<p style="margin:0;color:var(--mute);font-size:14px">Free delivery on orders of ${rs(FREE)} or more.</p>`:''}
+  <div class="sum" style="font-size:20px"><b>Total</b><b>${rs(total+del)}</b></div>`:''}
+  <p style="margin:0;color:var(--mute);font-size:14px">${FEE?'We confirm stock before you pay. For a remote pincode we tell you first if delivery costs more.':esc(C.DELIVERY_NOTE)}</p>
   <form class="co" id="co" novalidate>
    <label>Your name<input name="name" autocomplete="name" required value="${esc(saved.name)}"></label>
    <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(saved.phone)}"></label>
@@ -402,7 +429,7 @@ function renderBag(){
    <div class="two"><label>City<input name="city" autocomplete="address-level2" required value="${esc(saved.city)}"></label><label>Pincode<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required value="${esc(saved.pin)}"></label></div>
    <label>Note (optional)<input name="note" placeholder="Gift message, delivery time..."></label>
    <p id="co-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p>
-   ${C.PHONE?'<button class="btn wa full" type="submit" value="wa">Send order on WhatsApp</button><button class="btn ghost full" type="submit" value="mail">Send order by email</button>':'<button class="btn full" type="submit" value="mail">Send order by email</button>'}
+   ${C.PHONE?(C.ORDER_API?'<button class="btn full" type="submit" value="mail">Place order</button><button class="btn wa full" type="submit" value="wa">Or send it on WhatsApp</button>':'<button class="btn wa full" type="submit" value="wa">Send order on WhatsApp</button><button class="btn ghost full" type="submit" value="mail">Send order by email</button>'):`<button class="btn full" type="submit" value="mail">${C.ORDER_API?'Place order':'Send order by email'}</button>`}
    <p style="margin:0;font-size:13px;color:var(--mute)">We reply to confirm your order before you pay. See our <a href="#/help/delivery">delivery</a> and <a href="#/help/returns">returns</a> policies.</p>
   </form>
  </div></div>`;
@@ -415,32 +442,75 @@ function renderBag(){
   if(miss.length||!/^\d{6}$/.test(d.pin.trim())){$('co-err').textContent=miss.length?'Please fill in your name, mobile number, address, city and pincode.':'Please enter a 6-digit pincode.';f.elements[miss[0]||'pin'].focus();return}
   localStorage.setItem('vedzo-me',JSON.stringify({name:d.name,phone:d.phone,addr:d.addr,city:d.city,pin:d.pin}));
   const t=new Date(),ref='VZ-'+String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  const text=(TEST?'*** TEST ORDER, please ignore ***\n':'')+`Hello Vedzo, I'd like to order (ref ${ref}):\n\n`+lines.map(l=>`• ${l.p.name} × ${l.q} = ${rs(l.p.price*l.q)}`).join('\n')+`\n\nItems total: ${rs(total)} (plus delivery)\n\nName: ${d.name}\nMobile: ${d.phone}\nAddress: ${d.addr}, ${d.city} ${d.pin}`+(d.note?`\nNote: ${d.note}`:'')+'\n\nPlease confirm the delivery charge and how to pay.';
+  const dl=FEE?`\nDelivery: ${del?rs(del):'Free'}\nTotal: ${rs(total+del)}`:' (plus delivery)';
+  const text=(TEST?'*** TEST ORDER, please ignore ***\n':'')+`Hello Vedzo, I'd like to order (ref ${ref}):\n\n`+lines.map(l=>`• ${l.p.name} × ${l.q} = ${rs(l.p.price*l.q)}`).join('\n')+`\n\nItems total: ${rs(total)}${dl}\n\nName: ${d.name}\nMobile: ${d.phone}\nAddress: ${d.addr}, ${d.city} ${d.pin}`+(d.note?`\nNote: ${d.note}`:'')+(FEE?'\n\nPlease confirm my order and how to pay.':'\n\nPlease confirm the delivery charge and how to pay.');
   const via=(e.submitter&&e.submitter.value)||'mail';
   const url=via==='wa'?'https://wa.me/'+C.PHONE+'?text='+encodeURIComponent(text):'mailto:'+C.EMAIL+'?subject='+encodeURIComponent((TEST?'TEST ':'')+'Vedzo order '+ref)+'&body='+encodeURIComponent(text);
-  const upiLink=C.UPI_ID?'upi://pay?'+new URLSearchParams({pa:C.UPI_ID,pn:C.UPI_NAME,cu:'INR',tn:'Vedzo '+ref}).toString():'';
-  lastOrder=`<div class="done"><h3>Thank you, ${esc(d.name.split(' ')[0])}! Your order is ready to send.</h3>
+  const first=esc(d.name.split(' ')[0]);
+  const next=`<h3 style="margin-top:20px">What happens next</h3>
+   <p>We check stock and reply within one working day to confirm your order${FEE?' and the total of <b>'+rs(total+del)+'</b>':', the delivery charge and the final amount'}. <b>Please pay only after we confirm.</b> ${C.UPI_ID?'You then pay by UPI to <code>'+esc(C.UPI_ID)+'</code> ('+esc(C.UPI_NAME)+'), with your order reference in the payment note.':'With our reply we send you the UPI payment details.'}</p>
+   ${C.ORDER_API?'<p>You can check your order, what to pay and when it ships any time on <a href="#/track">Track my order</a> with your reference and mobile number.</p>':''}
+   <p style="font-size:14px;color:var(--mute)">We will never ask for your UPI PIN, OTP or card details, and never send a UPI collect request.</p>
+   <p><a href="#/" data-new>Back to the shop</a></p></div>`;
+  const viaLink=()=>`<div class="done"><h3>Thank you, ${first}! Your order is ready to send.</h3>
    <p>Your ${via==='wa'?'WhatsApp':'email app'} should have opened with the order filled in. Please press <b>Send</b> there. Your order reference is <code>${ref}</code>.</p>
    <p><a class="btn ${via==='wa'?'wa':''}" href="${esc(url)}">${via==='wa'?'Open WhatsApp again':'Open email again'}</a></p>
-   <p style="font-size:14px">Email app didn't open? Send the details to <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a> with the reference above.</p>
-   <h3 style="margin-top:20px">What happens next</h3>
-   <p>We reply to confirm stock, the delivery charge and the final amount. ${C.UPI_ID?'Then pay that amount by UPI:':'With it we send you the UPI payment details.'}</p>
-   ${C.UPI_ID?`<div class="upi">${C.UPI_QR?`<img src="${esc(C.UPI_QR)}" alt="UPI QR code for ${esc(C.UPI_NAME)}">`:''}<div><div>UPI ID: <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)}</div><p><a class="btn ghost" href="${esc(upiLink)}">Open my UPI app</a></p></div></div>`:''}
-   <p style="font-size:14px;color:var(--mute)">We will never ask for your UPI PIN, OTP or card details.</p>
-   <p><a href="#/" data-new>Back to the shop</a></p></div>`;
-  bag={};save();
-  $('bag').innerHTML=lastOrder;
+   <p style="font-size:14px">Email app didn't open? Send the details to <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a> with the reference above.</p>`+next;
+  const finish=html=>{lastOrder=html;bag={};save();$('bag').innerHTML=lastOrder};
+  if(C.ORDER_API&&via==='mail'){
+   const btn=e.submitter||f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Placing your order...';
+   api({action:'add',ref,name:d.name,phone:d.phone,addr:d.addr,city:d.city,pin:d.pin.trim(),note:d.note||'',delivery:FEE?del:0,test:TEST?'1':'0',items:JSON.stringify(lines.map(l=>({n:l.p.name,q:l.q,p:l.p.price})))})
+    .then(r=>{if(!r||!r.ok)throw new Error(r&&r.error);finish(`<div class="done"><h3>Thank you, ${first}! We have your order.</h3>
+     <p>Your order reference is <code>${ref}</code>. Please note it down or take a screenshot.</p>`+next);scrollTo(0,0)})
+    .catch(()=>{finish(viaLink());location.href=url});
+   return;
+  }
+  finish(viaLink());
   location.href=url;
  });
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-new]'))lastOrder=null});
 
-/* routes: #/  #/p/<id>  #/bag  #/help[/section] */
+/* track my order */
+function renderTrack(){
+ const f=$('tr');if(f.dataset.on)return;f.dataset.on=1;
+ const saved=JSON.parse(localStorage.getItem('vedzo-me')||'{}');if(saved.phone)f.elements.phone.value=saved.phone;
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const ref=f.elements.ref.value.trim().toUpperCase().replace(/\s+/g,''),ph=f.elements.phone.value.replace(/\D/g,'').slice(-10);
+  $('tr-out').innerHTML='';
+  if(!/^VZ-\d{6}-[A-Z0-9]{4}$/.test(ref)){$('tr-err').textContent='Please type the full order reference, like VZ-261220-AB12.';return}
+  if(ph.length!==10){$('tr-err').textContent='Please type the 10-digit mobile number you ordered with.';return}
+  $('tr-err').textContent='';
+  if(!C.ORDER_API){$('tr-out').innerHTML=`<div class="box" style="margin-top:16px"><p style="margin:0">Online tracking is being set up. For now, email <a href="mailto:${esc(C.EMAIL)}?subject=${encodeURIComponent('Order '+ref)}">${esc(C.EMAIL)}</a> with your reference and we reply within one working day.</p></div>`;return}
+  const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Looking it up...';
+  api({action:'track',ref,phone:ph}).then(r=>{
+   if(!r.ok){$('tr-err').textContent=r.error==='busy'?'Too many tries. Please wait ten minutes and try again.':'We could not find that order. Check the reference and the mobile number, or email '+C.EMAIL+'.';return}
+   const steps=['New','Confirmed','Packed','Shipped','Delivered'],at=steps.indexOf(r.status);
+   const label={New:'We have your order and are checking stock.',Confirmed:'Confirmed. We pack it once your payment reaches us.',Packed:'Packed and ready to ship.',Shipped:'On its way.',Delivered:'Delivered. We hope you love it!',Cancelled:'This order was cancelled.',Returned:'This order was returned.'}[r.status]||r.status;
+   const owe=r.payment==='Awaiting payment'&&r.status==='Confirmed'&&r.total>0;
+   $('tr-out').innerHTML=`<div class="box" style="margin-top:16px;display:grid;gap:10px">
+    <p style="margin:0">Order <code>${esc(r.ref)}</code>, placed ${esc(r.date)}</p>
+    <h3 style="margin:0">${esc(label)}</h3>
+    ${at>=0?`<ol class="steps">${steps.map((s,i)=>`<li class="${i<=at?'on':''}">${s}</li>`).join('')}</ol>`:''}
+    <ul style="margin:0;padding-left:18px">${(r.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+    <div class="sum"><span>Items</span><span>${rs(r.itemsTotal)}</span></div><div class="sum"><span>Delivery</span><span>${r.delivery?rs(r.delivery):'Free'}</span></div><div class="sum"><b>Total</b><b>${rs(r.total)}</b></div>
+    <p style="margin:0">Payment: <b>${esc(r.payment==='Paid'?'Received, thank you':r.payment==='Awaiting payment'?(r.status==='New'?'Not yet. Please wait for our confirmation':'Waiting for your payment'):r.payment)}</b></p>
+    ${owe&&C.UPI_ID?`<div class="upi">${C.UPI_QR?`<img src="${esc(C.UPI_QR)}" alt="UPI QR code for ${esc(C.UPI_NAME)}">`:''}<div><div>Pay exactly <b>${rs(r.total)}</b> to UPI ID <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)} · note: Vedzo ${esc(r.ref)}</div><p><a class="btn" href="${esc(upiPay(r.total,r.ref))}">Pay ${rs(r.total)} with my UPI app</a></p><p style="font-size:13px;color:var(--mute);margin:0">Check that the name shown in your UPI app is ${esc(C.UPI_NAME)} before you pay.</p></div></div>`:''}
+    ${r.courier||r.tracking?`<p style="margin:0">Courier: ${esc(r.courier)} ${r.tracking?`<a class="btn ghost" href="${esc(r.tracking)}" target="_blank" rel="noopener">Track parcel</a>`:''}</p>`:''}
+    ${r.refund?`<p style="margin:0">Refund: <b>${rs(r.refund)}</b>${r.refundRef?' · '+esc(r.refundRef):' · in progress'}</p>`:''}
+    <p style="margin:0;font-size:14px;color:var(--mute)">Questions? Email <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a>. Complaints: <a href="#/help/grievance">Grievance Officer</a>.</p></div>`;
+  }).catch(()=>{$('tr-err').textContent='Could not reach our order system. Please try again in a minute, or email '+C.EMAIL+'.'})
+  .finally(()=>{btn.disabled=false;btn.textContent='Show my order'});
+ });
+}
+
+/* routes: #/  #/p/<id>  #/bag  #/track  #/help[/section] */
 function route(){
  const h=location.hash.replace(/^#\/?/,''),[a,b]=h.split('/');
  let v='home';
- if(a==='p')v='product';else if(a==='bag')v='bag';else if(a==='help')v='help';
- const anchor=a&&!['p','bag','help'].includes(a)&&document.getElementById(a);/* in-page anchor like #shop */
+ if(a==='p')v='product';else if(a==='bag')v='bag';else if(a==='help')v='help';else if(a==='track')v='track';
+ const anchor=a&&!['p','bag','help','track'].includes(a)&&document.getElementById(a);/* in-page anchor like #shop */
  if(anchor&&document.querySelector('[data-view="home"].on'))return;
  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.querySelectorAll('[data-nav]').forEach(n=>{const on=(n.dataset.nav===v&&!(v==='help'&&b==='contact'))||(n.dataset.nav==='contact'&&v==='help'&&b==='contact');on?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
@@ -449,6 +519,7 @@ function route(){
  if(anchor){anchor.scrollIntoView();return}
  if(v==='product')renderProduct(decodeURIComponent(b||''));
  if(v==='bag')renderBag();
+ if(v==='track')renderTrack();
  if(v==='help'&&b){const t=$('h-'+b);if(t){t.scrollIntoView();t.setAttribute('tabindex','-1');t.focus({preventScroll:true});return}}
  window.scrollTo(0,0);
 }

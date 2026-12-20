@@ -33,6 +33,17 @@ window.VEDZO = {
   // The sheet must be shared as "Anyone with the link: Viewer". If it can't be read, the products below are used.
   SHEET_ID: '13OUcR4tVkeYYOp1774GmjPiQ6xitTdpCFe2Oxd_QW3I',
 
+  // ===== Delivery charge (rupees) =====
+  // Added to the bag total. FREE_DELIVERY_ABOVE: orders of this much or more get free delivery (0 = never free).
+  // Set DELIVERY_FEE to 0 to go back to "we confirm the delivery charge when we reply".
+  DELIVERY_FEE: 99,
+  FREE_DELIVERY_ABOVE: 1999,
+
+  // ===== Order system (Google Apps Script web app on the private "Vedzo – Orders" sheet) =====
+  // Paste the web app URL (https://script.google.com/macros/s/.../exec). With it, orders save straight
+  // into the Orders sheet and customers can use "Track my order". Empty = orders go by email only.
+  ORDER_API: '',
+
   // ===== Shop notes =====
   DELIVERY_NOTE: 'We confirm the delivery charge and expected date when we reply to your order.',
   MAIN_SITE: 'https://praved.co.in/',
