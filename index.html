@@ -312,6 +312,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 window.VEDZO_BOOT=function(){
 const TEST=/[?&]test\b/.test(location.search);
 if(TEST)window.VEDZO.products.forEach(p=>{if(p.sample){p.sample=false;p.test=true}});
+if(TEST)window.VEDZO.products.unshift({id:'test-1-rupee',name:'Test item (₹1)',category:'statues',price:1,art:'box',bg:'#E2F1E7',testOnly:true,desc:'Only for testing orders and UPI payments. Delivery is free. Customers never see this item.'});
 const C=window.VEDZO, P=C.products, $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
@@ -339,7 +340,7 @@ if(P.some(p=>p.sample))$('preview').hidden=false;
 if(TEST){$('preview').hidden=false;$('preview').textContent='Test mode: sample products can be ordered here, and orders are marked TEST. Customers never see this.'}
 if(C.UPI_ID)$('pay-help').textContent='Once we confirm, you pay by UPI to '+C.UPI_ID+' ('+C.UPI_NAME+') using any UPI app (Google Pay, PhonePe, Paytm or your bank\'s app). We start packing as soon as the payment reaches us, and we send you a receipt.';
 const FEE=Number(C.DELIVERY_FEE)||0,FREE=Number(C.FREE_DELIVERY_ABOVE)||0;
-const delFor=t=>FREE&&t>=FREE?0:FEE;
+const delFor=t=>(FREE&&t>=FREE)||(TEST&&Object.keys(bag).length&&Object.keys(bag).every(k=>(byId(k)||{}).testOnly))?0:FEE;
 $('del-fee').textContent=FEE?'Delivery is '+rs(FEE)+' per order anywhere in India'+(FREE?', and free on orders of '+rs(FREE)+' or more':'')+'. For a remote pincode or a large order we tell you before you pay if it costs more.':'';
 const upiPay=(amt,ref)=>C.UPI_ID?'upi://pay?'+new URLSearchParams({pa:C.UPI_ID,pn:C.UPI_NAME,am:Number(amt).toFixed(2),cu:'INR',tn:'Vedzo '+ref}).toString():'';
 /* calls the order script (ORDER_API) by JSONP */
