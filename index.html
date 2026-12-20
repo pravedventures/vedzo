@@ -279,7 +279,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 
 <script src="shop-config.js"></script>
 <script>
-{
+window.VEDZO_BOOT=function(){
 const TEST=/[?&]test\b/.test(location.search);
 if(TEST)window.VEDZO.products.forEach(p=>{if(p.sample){p.sample=false;p.test=true}});
 const C=window.VEDZO, P=C.products, $=id=>document.getElementById(id);
@@ -433,7 +433,47 @@ function route(){
  window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
-}
+};
+</script>
+<script>
+/* Products come from the Google Sheet (SHEET_ID in shop-config.js) when it can be read;
+   otherwise the products in shop-config.js are used. */
+(function(){
+ const C=window.VEDZO;
+ if(!C.SHEET_ID){window.VEDZO_BOOT();return}
+ let done=false;
+ const finish=()=>{if(done)return;done=true;window.VEDZO_BOOT()};
+ const slug=t=>String(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
+ const ART={statues:'statue','return-gifts':'gift',hampers:'gift',personalised:'box',spices:'jar'};
+ const BG=['#EFE8F7','#FBEBD3','#DCE7EA','#E2F1E7'];
+ const photo=u=>{u=String(u||'').trim();if(!u)return'';const m=u.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);if(m&&/google\.com/.test(u))return'https://drive.google.com/thumbnail?id='+(m[1]||m[2])+'&sz=w1000';return /^https?:\/\//.test(u)?u:''};
+ window.vedzoSheet=r=>{
+  try{
+   if(!r||r.status==='error'||!r.table)throw 0;
+   const cols=r.table.cols.map(c=>(c.label||'').toLowerCase());
+   const col=k=>cols.findIndex(c=>c.startsWith(k));
+   const ix={st:col('status'),nm:col('product name'),cat:col('category'),pr:col('price'),mrp:col('mrp'),img:col('photo'),d:col('description'),d1:col('detail 1'),d2:col('detail 2'),d3:col('detail 3'),rz:col('razorpay')};
+   const val=(row,i)=>i<0||!row.c[i]?'':(row.c[i].v??'');
+   const seen={},list=[];
+   r.table.rows.forEach((row,n)=>{
+    const st=String(val(row,ix.st)).trim().toLowerCase(),name=String(val(row,ix.nm)).trim(),price=Number(val(row,ix.pr));
+    if(!name||!price||st==='hidden'||!st)return;
+    const catName=String(val(row,ix.cat)).trim(),c=C.categories.find(x=>x.name.toLowerCase()===catName.toLowerCase());
+    let id=slug(name);if(seen[id])id+='-'+(n+1);seen[id]=1;
+    const cat=c?c.id:'other';
+    list.push({id,name,category:cat,price,mrp:Number(val(row,ix.mrp))||0,img:photo(val(row,ix.img)),art:ART[cat]||'box',bg:BG[list.length%4],
+     desc:String(val(row,ix.d)),details:[val(row,ix.d1),val(row,ix.d2),val(row,ix.d3)].map(String).filter(x=>x.trim()),
+     razorpay:String(val(row,ix.rz)).trim(),sample:st==='sample',inStock:st!=='sold out'});
+   });
+   if(list.length){C.products=list;if(list.some(p=>p.category==='other')&&!C.categories.some(c=>c.id==='other'))C.categories.push({id:'other',name:'More'})}
+  }catch(e){}
+  finish();
+ };
+ const s=document.createElement('script');
+ s.src='https://docs.google.com/spreadsheets/d/'+C.SHEET_ID+'/gviz/tq?headers=1&sheet=Products&tqx=responseHandler:vedzoSheet&t='+Date.now();
+ s.onerror=finish;document.head.appendChild(s);
+ setTimeout(finish,3500);
+})();
 </script>
 </body>
 </html>

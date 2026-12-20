@@ -28,6 +28,11 @@ window.VEDZO = {
   // A photo of your business UPI QR code, e.g. 'img/upi-qr.png'. Leave empty to hide.
   UPI_QR: '',
 
+  // ===== Product list =====
+  // Products are read from the Google Sheet "Vedzo – Shop products – Dec 2026" (Drive > 07 Ventures > Vedzo).
+  // The sheet must be shared as "Anyone with the link: Viewer". If it can't be read, the products below are used.
+  SHEET_ID: '13OUcR4tVkeYYOp1774GmjPiQ6xitTdpCFe2Oxd_QW3I',
+
   // ===== Shop notes =====
   DELIVERY_NOTE: 'We confirm the delivery charge and expected date when we reply to your order.',
   MAIN_SITE: 'https://praved.co.in/',
