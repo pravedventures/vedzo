@@ -308,6 +308,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 </div></footer>
 
 <script src="shop-config.js"></script>
+<script src="js/qrcode.js" defer></script>
 <script>
 window.VEDZO_BOOT=function(){
 const TEST=/[?&]test\b/.test(location.search);
@@ -342,7 +343,7 @@ if(C.UPI_ID)$('pay-help').textContent='Once we confirm, you pay by UPI to '+C.UP
 const FEE=Number(C.DELIVERY_FEE)||0,FREE=Number(C.FREE_DELIVERY_ABOVE)||0;
 const delFor=t=>(FREE&&t>=FREE)||(TEST&&Object.keys(bag).length&&Object.keys(bag).every(k=>(byId(k)||{}).testOnly))?0:FEE;
 $('del-fee').textContent=FEE?'Delivery is '+rs(FEE)+' per order anywhere in India'+(FREE?', and free on orders of '+rs(FREE)+' or more':'')+'. For a remote pincode or a large order we tell you before you pay if it costs more.':'';
-const upiPay=(amt,ref)=>C.UPI_ID?'upi://pay?'+new URLSearchParams({pa:C.UPI_ID,pn:C.UPI_NAME,am:Number(amt).toFixed(2),cu:'INR',tn:'Vedzo '+ref}).toString():'';
+const upiPay=(amt,ref)=>C.UPI_ID?'upi://pay?pa='+C.UPI_ID.trim()+'&pn='+encodeURIComponent(C.UPI_NAME)+'&am='+Number(amt).toFixed(2)+'&cu=INR&tn='+encodeURIComponent('Vedzo '+ref):'';
 /* calls the order script (ORDER_API) by JSONP */
 const jsonp=(q)=>new Promise((ok,no)=>{if(!C.ORDER_API)return no(new Error('no api'));const cb='vz'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');const t=setTimeout(()=>{clean();no(new Error('timeout'))},25000);function clean(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=r=>{clean();ok(r)};s.onerror=()=>{clean();no(new Error('net'))};s.src=C.ORDER_API+(C.ORDER_API.includes('?')?'&':'?')+new URLSearchParams({...q,callback:cb});document.body.appendChild(s)});
 /* fetch without Google cookies, so it works even when the visitor is signed in to several Google accounts; JSONP as a backup */
@@ -476,6 +477,8 @@ function renderBag(){
 document.addEventListener('click',e=>{if(e.target.closest('[data-new]'))lastOrder=null});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy UPI ID',2000)};(navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject()).then(done).catch(()=>{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()})});
 
+/* UPI QR with amount and order ref filled in (drawn on a canvas, saved as PNG) */
+function qrPng(text){if(!window.qrcode)return '';const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),cell=8,m=4*cell,c=document.createElement('canvas');c.width=c.height=n*cell+2*m;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(m+k*cell,m+r*cell,cell,cell);return c.toDataURL('image/png')}
 /* track my order */
 function renderTrack(){
  const f=$('tr');if(f.dataset.on)return;f.dataset.on=1;
@@ -501,7 +504,7 @@ function renderTrack(){
     <ul style="margin:0;padding-left:18px">${(r.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
     <div class="sum"><span>Items</span><span>${rs(r.itemsTotal)}</span></div><div class="sum"><span>Delivery</span><span>${r.delivery?rs(r.delivery):'Free'}</span></div><div class="sum"><b>Total</b><b>${rs(r.total)}</b></div>
     <p style="margin:0">Payment: <b>${esc(r.payment==='Paid'?'Received, thank you':r.payment==='Awaiting payment'?(r.status==='New'?'Not yet. Please wait for our confirmation':'Waiting for your payment'):r.payment)}</b></p>
-    ${owe&&C.UPI_ID?`<div class="upi">${C.UPI_QR?`<img src="${esc(C.UPI_QR)}" alt="UPI QR code for ${esc(C.UPI_NAME)}">`:''}<div><div>Pay exactly <b>${rs(r.total)}</b> to UPI ID <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)} · note: Vedzo ${esc(r.ref)}</div>${C.UPI_LINK?`<p><a class="btn" href="${esc(upiPay(r.total,r.ref))}">Pay ${rs(r.total)} with my UPI app</a></p>`:`<ol style="margin:8px 0;padding-left:18px;font-size:15px"><li>Open Google Pay, PhonePe, Paytm or your bank's UPI app${C.UPI_QR?' and scan the QR code, or':''} and choose <b>Pay to UPI ID</b>.</li><li>Paste <code>${esc(C.UPI_ID)}</code> <button type="button" class="btn ghost" data-copy="${esc(C.UPI_ID)}" style="padding:4px 12px;min-height:0;font-size:14px">Copy UPI ID</button></li><li>Pay <b>${rs(r.total)}</b> and write <b>${esc(r.ref)}</b> in the note.</li></ol>`}<p style="font-size:13px;color:var(--mute);margin:0">Check that the name shown in your UPI app is ${esc(C.UPI_NAME)} before you pay.</p></div></div>`:''}
+    ${owe&&C.UPI_ID?`<div class="upi">${(q=>q?`<div style="text-align:center"><img src="${q}" alt="UPI QR code to pay ${rs(r.total)} to ${esc(C.UPI_NAME)}" style="width:200px;height:200px"><br><a class="btn ghost" download="Vedzo-pay-${esc(r.ref)}.png" href="${q}" style="margin-top:8px;padding:6px 14px;min-height:0;font-size:14px">Save QR to phone</a></div>`:'')(qrPng(upiPay(r.total,r.ref)))}<div><p style="margin:0 0 6px"><b>Scan this QR</b> with any UPI app. The amount and order reference fill in by themselves. On this phone? Tap <b>Save QR to phone</b>, then in Google Pay or PhonePe tap <b>Scan QR</b> and pick the saved photo from your gallery.</p><div>Pay exactly <b>${rs(r.total)}</b> to UPI ID <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)} · note: Vedzo ${esc(r.ref)}</div>${C.UPI_LINK?`<p><a class="btn" href="${esc(upiPay(r.total,r.ref))}">Pay ${rs(r.total)} with my UPI app</a></p>`:`<p style="margin:10px 0 0;font-size:14px">Or pay by UPI ID:</p><ol style="margin:4px 0;padding-left:18px;font-size:14px"><li>Open Google Pay, PhonePe, Paytm or your bank's UPI app and choose <b>Pay to UPI ID</b>.</li><li>Paste <code>${esc(C.UPI_ID)}</code> <button type="button" class="btn ghost" data-copy="${esc(C.UPI_ID)}" style="padding:4px 12px;min-height:0;font-size:14px">Copy UPI ID</button></li><li>Pay <b>${rs(r.total)}</b> and write <b>${esc(r.ref)}</b> in the note.</li></ol>`}<p style="font-size:13px;color:var(--mute);margin:0">Check that the name shown in your UPI app is ${esc(C.UPI_NAME)} before you pay.</p></div></div>`:''}
     ${r.courier||r.tracking?`<p style="margin:0">Courier: ${esc(r.courier)} ${r.tracking?`<a class="btn ghost" href="${esc(r.tracking)}" target="_blank" rel="noopener">Track parcel</a>`:''}</p>`:''}
     ${r.refund?`<p style="margin:0">Refund: <b>${rs(r.refund)}</b>${r.refundRef?' · '+esc(r.refundRef):' · in progress'}</p>`:''}
     <p style="margin:0;font-size:14px;color:var(--mute)">Questions? Email <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a>. Complaints: <a href="#/help/grievance">Grievance Officer</a>.</p></div>`;
