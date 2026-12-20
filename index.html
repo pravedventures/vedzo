@@ -474,6 +474,7 @@ function renderBag(){
  });
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-new]'))lastOrder=null});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy UPI ID',2000)};(navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy):Promise.reject()).then(done).catch(()=>{const t=document.createElement('textarea');t.value=b.dataset.copy;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()})});
 
 /* track my order */
 function renderTrack(){
@@ -500,7 +501,7 @@ function renderTrack(){
     <ul style="margin:0;padding-left:18px">${(r.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
     <div class="sum"><span>Items</span><span>${rs(r.itemsTotal)}</span></div><div class="sum"><span>Delivery</span><span>${r.delivery?rs(r.delivery):'Free'}</span></div><div class="sum"><b>Total</b><b>${rs(r.total)}</b></div>
     <p style="margin:0">Payment: <b>${esc(r.payment==='Paid'?'Received, thank you':r.payment==='Awaiting payment'?(r.status==='New'?'Not yet. Please wait for our confirmation':'Waiting for your payment'):r.payment)}</b></p>
-    ${owe&&C.UPI_ID?`<div class="upi">${C.UPI_QR?`<img src="${esc(C.UPI_QR)}" alt="UPI QR code for ${esc(C.UPI_NAME)}">`:''}<div><div>Pay exactly <b>${rs(r.total)}</b> to UPI ID <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)} · note: Vedzo ${esc(r.ref)}</div><p><a class="btn" href="${esc(upiPay(r.total,r.ref))}">Pay ${rs(r.total)} with my UPI app</a></p><p style="font-size:13px;color:var(--mute);margin:0">Check that the name shown in your UPI app is ${esc(C.UPI_NAME)} before you pay.</p></div></div>`:''}
+    ${owe&&C.UPI_ID?`<div class="upi">${C.UPI_QR?`<img src="${esc(C.UPI_QR)}" alt="UPI QR code for ${esc(C.UPI_NAME)}">`:''}<div><div>Pay exactly <b>${rs(r.total)}</b> to UPI ID <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)} · note: Vedzo ${esc(r.ref)}</div>${C.UPI_LINK?`<p><a class="btn" href="${esc(upiPay(r.total,r.ref))}">Pay ${rs(r.total)} with my UPI app</a></p>`:`<ol style="margin:8px 0;padding-left:18px;font-size:15px"><li>Open Google Pay, PhonePe, Paytm or your bank's UPI app${C.UPI_QR?' and scan the QR code, or':''} and choose <b>Pay to UPI ID</b>.</li><li>Paste <code>${esc(C.UPI_ID)}</code> <button type="button" class="btn ghost" data-copy="${esc(C.UPI_ID)}" style="padding:4px 12px;min-height:0;font-size:14px">Copy UPI ID</button></li><li>Pay <b>${rs(r.total)}</b> and write <b>${esc(r.ref)}</b> in the note.</li></ol>`}<p style="font-size:13px;color:var(--mute);margin:0">Check that the name shown in your UPI app is ${esc(C.UPI_NAME)} before you pay.</p></div></div>`:''}
     ${r.courier||r.tracking?`<p style="margin:0">Courier: ${esc(r.courier)} ${r.tracking?`<a class="btn ghost" href="${esc(r.tracking)}" target="_blank" rel="noopener">Track parcel</a>`:''}</p>`:''}
     ${r.refund?`<p style="margin:0">Refund: <b>${rs(r.refund)}</b>${r.refundRef?' · '+esc(r.refundRef):' · in progress'}</p>`:''}
     <p style="margin:0;font-size:14px;color:var(--mute)">Questions? Email <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a>. Complaints: <a href="#/help/grievance">Grievance Officer</a>.</p></div>`;

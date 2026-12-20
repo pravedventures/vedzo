@@ -25,6 +25,9 @@ window.VEDZO = {
   // "we send payment details when we confirm your order".
   UPI_ID: 'pranavc615-2@okaxis',
   UPI_NAME: 'Pranav C',
+  // true = show a "Pay with my UPI app" button. Only works with a MERCHANT/business UPI ID:
+  // Google Pay blocks these links to personal UPI IDs. With false, customers copy the UPI ID and pay.
+  UPI_LINK: false,
   // A photo of your business UPI QR code, e.g. 'img/upi-qr.png'. Leave empty to hide.
   UPI_QR: '',
 
