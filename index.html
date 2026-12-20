@@ -466,7 +466,7 @@ addEventListener('hashchange',route);route();
  const slug=t=>String(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
  const ART={statues:'statue','return-gifts':'gift',hampers:'gift',personalised:'box',spices:'jar'};
  const BG=['#EFE8F7','#FBEBD3','#DCE7EA','#E2F1E7'];
- const photo=u=>{u=String(u||'').trim();if(!u)return'';const m=u.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);if(m&&/google\.com/.test(u))return'https://drive.google.com/thumbnail?id='+(m[1]||m[2])+'&sz=w1000';return /^https?:\/\//.test(u)?u:''};
+ const photo=u=>{u=String(u||'').trim();if(!u)return'';const m=u.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);if(m&&/google\.com/.test(u))return'https://drive.google.com/thumbnail?id='+(m[1]||m[2])+'&sz=w1000';if(/^https?:\/\//.test(u))return u;return /^[\w.\/-]+\.(jpe?g|png|webp)$/i.test(u)?(u.includes('/')?u:'img/products/'+u):''};
  window.vedzoSheet=r=>{
   try{
    if(!r||r.status==='error'||!r.table)throw 0;
