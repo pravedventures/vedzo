@@ -47,13 +47,14 @@ window.VEDZO = {
   ],
 
   // price and mrp are in rupees. mrp is optional (shows as a struck-out price).
-  // img is optional; without it the product shows a drawing (art: statue, gift, jar or mug).
+  // images: up to 4 photo URLs, first is the main one (or img for one photo). Without photos the product shows a drawing (art: statue, gift, jar, box or mug).
+  // size: [length, breadth, height] in cm.
   // sample: true marks a demo product: the shop shows a "preview" banner and won't take orders for it.
   // Delete sample: true for real products. inStock: false shows "Sold out".
   // A category only shows on the shop once it has at least one product.
   products: [
     {
-      id: 'ganesha-figurine', sample: true,
+      id: 'ganesha-figurine', sample: true, size: [10, 8, 15],
       name: 'Resin Ganesha figurine', category: 'statues', price: 1499,
       img: '', art: 'statue', bg: '#EFE8F7',
       desc: 'A hand-poured resin Ganesha, finished by hand in Kerala. A favourite for housewarmings and Diwali. Each piece is slightly different.',
@@ -61,7 +62,7 @@ window.VEDZO = {
       razorpay: ''
     },
     {
-      id: 'kathakali-showpiece', sample: true,
+      id: 'kathakali-showpiece', sample: true, size: [14, 6, 18],
       name: 'Kathakali face showpiece', category: 'statues', price: 1799,
       img: '', art: 'statue', bg: '#FBEBD3',
       desc: 'A Kathakali face in handmade resin, a little piece of Kerala for a shelf or desk.',
@@ -69,7 +70,7 @@ window.VEDZO = {
       razorpay: ''
     },
     {
-      id: 'ocean-paperweight', sample: true,
+      id: 'ocean-paperweight', sample: true, size: [8, 8, 5],
       name: 'Ocean resin paperweight', category: 'statues', price: 699,
       img: '', art: 'jar', bg: '#DCE7EA',
       desc: 'Waves of blue and white set in clear resin. Desk décor and an easy corporate gift.',
@@ -77,7 +78,7 @@ window.VEDZO = {
       razorpay: ''
     },
     {
-      id: 'keychains-10', sample: true,
+      id: 'keychains-10', sample: true, size: [4, 3, 1],
       name: 'Mini resin keychains, pack of 10', category: 'return-gifts', price: 899,
       img: '', art: 'gift', bg: '#E2F1E7',
       desc: 'Small handmade resin keychains for birthday, wedding and housewarming return gifts. Packs of 25 and 50 on request.',
@@ -85,7 +86,7 @@ window.VEDZO = {
       razorpay: ''
     },
     {
-      id: 'festive-box', sample: true,
+      id: 'festive-box', sample: true, size: [25, 20, 10],
       name: 'Festive gift box', category: 'hampers', price: 1299,
       img: '', art: 'gift', bg: '#FBEBD3',
       desc: 'A small resin figurine, a candle, a coaster and a card, packed and ready to give.',
@@ -93,7 +94,7 @@ window.VEDZO = {
       razorpay: ''
     },
     {
-      id: 'name-keepsake', sample: true,
+      id: 'name-keepsake', sample: true, size: [12, 2, 8],
       name: 'Name keepsake in resin', category: 'personalised', price: 999,
       img: '', art: 'box', bg: '#EFE8F7',
       desc: 'A name, initials or a date set in resin. Made to order, so it takes a little longer to dispatch. Add the text in the order note.',
