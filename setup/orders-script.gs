@@ -18,6 +18,7 @@ function doGet(e) {
   try {
     if (p.action === 'add') out = addOrder_(p);
     else if (p.action === 'track') out = track_(p);
+    else if (p.action === 'paid') out = paid_(p);
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
     out = { ok: false, error: 'server' };
@@ -110,12 +111,45 @@ function track_(p) {
         date: r[1] instanceof Date ? Utilities.formatDate(r[1], 'Asia/Kolkata', 'd MMM yyyy') : String(r[1]),
         items: String(r[7]).split('\n').map(function (s) { return s.replace(/ @ \d+$/, ''); }),
         itemsTotal: Number(r[8]) || 0, delivery: Number(r[9]) || 0, total: Number(r[10]) || 0,
-        payment: String(r[11] || ''), status: String(r[14] || ''),
+        payment: String(r[11] || ''), status: String(r[14] || ''), utr: String(r[12] || ''),
         courier: String(r[15] || ''), tracking: /^https?:\/\//.test(String(r[16])) ? String(r[16]) : '',
         refund: Number(r[17]) || 0, refundRef: String(r[18] || '')
       };
     }
   }
+  return { ok: false, error: 'notfound' };
+}
+
+/* ---------- customer says they paid (types the 12-digit UPI reference) ---------- */
+function paid_(p) {
+  var ref = String(p.ref || '').trim().toUpperCase(), mobile = digits_(p.phone);
+  var utr = String(p.utr || '').replace(/\D/g, '');
+  if (!/^VZ-\d{6}-[A-Z0-9]{4}$/.test(ref) || mobile.length !== 10) return { ok: false, error: 'notfound' };
+  if (utr.length !== 12) return { ok: false, error: 'utr' };
+  var cache = CacheService.getScriptCache(), k = 'pd:' + ref, tries = Number(cache.get(k) || 0);
+  if (tries >= 5) return { ok: false, error: 'busy' };
+  cache.put(k, String(tries + 1), 3600);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = SpreadsheetApp.getActive().getSheetByName(ORDERS_TAB);
+    var rows = sh.getDataRange().getValues();
+    for (var i = rows.length - 1; i >= 1; i--) {
+      var r = rows[i];
+      if (String(r[0]).trim().toUpperCase() === ref && digits_(r[3]) === mobile) {
+        var pay = String(r[11]);
+        if (pay !== 'Awaiting payment' && pay !== 'Customer says paid') return { ok: true, already: true };
+        sh.getRange(i + 1, 12, 1, 2).setValues([['Customer says paid', "'" + utr]]);
+        try {
+          MailApp.sendEmail(NOTIFY_EMAIL, 'Vedzo ' + ref + ': customer says paid ₹' + r[10],
+            'Order ' + ref + ' – customer says they paid ₹' + r[10] + '.\nUPI reference they gave: ' + utr +
+            '\n\nCheck it in Google Pay (Received, same amount, same UPI reference), then set Payment status = Paid.\n' +
+            SpreadsheetApp.getActive().getUrl());
+        } catch (x) { console.error(x); }
+        return { ok: true };
+      }
+    }
+  } finally { lock.releaseLock(); }
   return { ok: false, error: 'notfound' };
 }
 
