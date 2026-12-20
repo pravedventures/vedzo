@@ -42,7 +42,7 @@ window.VEDZO = {
   // ===== Order system (Google Apps Script web app on the private "Vedzo – Orders" sheet) =====
   // Paste the web app URL (https://script.google.com/macros/s/.../exec). With it, orders save straight
   // into the Orders sheet and customers can use "Track my order". Empty = orders go by email only.
-  ORDER_API: '',
+  ORDER_API: 'https://script.google.com/macros/s/AKfycbxu6lBLAaIjPTbikjVQ2ximQKDY8k_xHhcivaIG9aHtV8viQEarnGWFGvmp7A92DBkm/exec',
 
   // ===== Shop notes =====
   DELIVERY_NOTE: 'We confirm the delivery charge and expected date when we reply to your order.',
