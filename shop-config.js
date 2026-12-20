@@ -23,8 +23,8 @@ window.VEDZO = {
   // ===== UPI (optional) =====
   // Business UPI ID, e.g. 'vedzo@okaxis'. Leave empty and the shop says
   // "we send payment details when we confirm your order".
-  UPI_ID: '',
-  UPI_NAME: 'PraVed Ventures',
+  UPI_ID: 'pranavc615-2@okaxis',
+  UPI_NAME: 'Pranav C',
   // A photo of your business UPI QR code, e.g. 'img/upi-qr.png'. Leave empty to hide.
   UPI_QR: '',
 
