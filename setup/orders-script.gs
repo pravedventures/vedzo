@@ -9,6 +9,7 @@
 var ORDERS_TAB = 'Orders';
 var PRODUCTS_SHEET_ID = '13OUcR4tVkeYYOp1774GmjPiQ6xitTdpCFe2Oxd_QW3I'; // Vedzo – Shop products
 var NOTIFY_EMAIL = 'info@praved.co.in';
+var SUPPORT_EMAIL = 'support@praved.co.in'; // problems, returns and complaints
 var MAX_ORDERS_PER_DAY = 200;
 
 function doGet(e) {
@@ -19,6 +20,7 @@ function doGet(e) {
     if (p.action === 'add') out = addOrder_(p);
     else if (p.action === 'track') out = track_(p);
     else if (p.action === 'paid') out = paid_(p);
+    else if (p.action === 'issue') out = issue_(p);
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
     out = { ok: false, error: 'server' };
@@ -145,6 +147,44 @@ function paid_(p) {
             'Order ' + ref + ' – customer says they paid ₹' + r[10] + '.\nUPI reference they gave: ' + utr +
             '\n\nCheck it in Google Pay (Received, same amount, same UPI reference), then set Payment status = Paid.\n' +
             SpreadsheetApp.getActive().getUrl());
+        } catch (x) { console.error(x); }
+        return { ok: true };
+      }
+    }
+  } finally { lock.releaseLock(); }
+  return { ok: false, error: 'notfound' };
+}
+
+/* ---------- customer reports a problem (damaged, wrong, missing...) ---------- */
+var ISSUE_REASONS = ['Arrived damaged or broken', 'Wrong item', 'Item missing', 'Not delivered yet', 'Other'];
+function issue_(p) {
+  var ref = String(p.ref || '').trim().toUpperCase(), mobile = digits_(p.phone);
+  var reason = String(p.reason || ''), details = clean_(p.details, 500);
+  if (!/^VZ-\d{6}-[A-Z0-9]{4}$/.test(ref) || mobile.length !== 10) return { ok: false, error: 'notfound' };
+  if (ISSUE_REASONS.indexOf(reason) < 0) return { ok: false, error: 'reason' };
+  var cache = CacheService.getScriptCache(), k = 'is:' + ref, tries = Number(cache.get(k) || 0);
+  if (tries >= 3) return { ok: false, error: 'busy' };
+  cache.put(k, String(tries + 1), 3600);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = SpreadsheetApp.getActive().getSheetByName(ORDERS_TAB);
+    var rows = sh.getDataRange().getValues();
+    for (var i = rows.length - 1; i >= 1; i--) {
+      var r = rows[i];
+      if (String(r[0]).trim().toUpperCase() === ref && digits_(r[3]) === mobile) {
+        var when = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'd MMM, HH:mm');
+        var line = '[' + when + '] PROBLEM: ' + reason + (details ? ' – ' + details : '');
+        var notes = String(r[20] || '');
+        sh.getRange(i + 1, 15).setValue('Problem reported');
+        sh.getRange(i + 1, 21).setValue(notes ? notes + '\n' + line : line);
+        try {
+          MailApp.sendEmail(SUPPORT_EMAIL, 'Vedzo ' + ref + ': problem reported – ' + reason,
+            'Order ' + ref + ' (' + r[2] + ', ' + digits_(r[3]) + ')\nProblem: ' + reason + '\n' + (details ? 'Details: ' + details + '\n' : '') +
+            'Items: ' + String(r[7]).replace(/\n/g, '; ') + '\nTotal paid: ₹' + r[10] + '\nOrder status was: ' + r[14] +
+            '\n\nThe customer was asked to email the unboxing video and photos to ' + SUPPORT_EMAIL + '.\n' +
+            'Decide: replace or refund. Refund: pay back by UPI to the UPI ID that paid you, then fill Refund (R), Refund ref and date (S), ' +
+            'Payment status = Refunded, Order status = Returned.\n' + SpreadsheetApp.getActive().getUrl());
         } catch (x) { console.error(x); }
         return { ok: true };
       }
