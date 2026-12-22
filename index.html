@@ -307,7 +307,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
  <div class="legal">© 2026 PraVed Ventures · Vedzo is a brand of PraVed Ventures. One name. Many worlds.</div>
 </div></footer>
 
-<script src="shop-config.js"></script>
+<script>/* Fresh product list each minute, so phones don't show an old saved copy */document.write('<script src="shop-config.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script src="js/qrcode.js" defer></script>
 <script>
 window.VEDZO_BOOT=function(){
