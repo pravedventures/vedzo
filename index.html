@@ -152,6 +152,9 @@ code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:15px}
 .z-x{position:absolute;top:14px;right:14px}
 .z-p,.z-n{position:absolute;top:calc(50% - 24px)}.z-p{left:10px}.z-n{right:10px}
 .z-bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;padding:6px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--teal);font-size:14px;box-shadow:0 4px 16px rgba(15,61,71,.18)}
+.offer{align-self:flex-start;justify-self:start;width:max-content;max-width:100%;margin:auto 16px 0;padding:4px 10px;border-radius:999px;background:#FBEBD3;color:var(--teal);font-size:13px;font-weight:700}
+.offer+.row{margin-top:0}
+.offer-note{display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:12px;background:#FBEBD3;font-size:15px}
 .thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .thumbs button{width:64px;height:64px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer}
 .thumbs button[aria-current]{border-color:var(--pur)}
@@ -343,7 +346,9 @@ const imgs=p=>(p.images&&p.images.length?p.images:(p.img?[p.img]:[]));
 const pic=p=>{const im=imgs(p)[0];return im?`<div class="pic photo"><img src="${esc(im)}" alt="${esc(p.name)}" loading="lazy"></div>`:`<div class="pic" style="background:${esc(p.bg||'#EFE8F7')}">${ART[p.art]||ART.box}</div>`};
 const sizeText=p=>{const z=(p.size||[]).filter(n=>n>0);return z.length===3?`${z.join(' × ')} cm (L × B × H)`:z.length?z.join(' × ')+' cm':''};
 const gallery=p=>{const list=imgs(p);if(list.length<2)return pic(p);return `<div class="gal"><div class="gal-track" id="gal" tabindex="0" aria-label="Photos of ${esc(p.name)}">${list.map((u,i)=>`<div class="pic photo"><img src="${esc(u)}" alt="${esc(p.name)}, photo ${i+1} of ${list.length}" ${i?'loading="lazy"':''}></div>`).join('')}</div><div class="thumbs">${list.map((u,i)=>`<button type="button" data-g="${i}" aria-label="Show photo ${i+1}" ${i?'':'aria-current="true"'}><img src="${esc(u)}" alt=""></button>`).join('')}</div></div>`};
-const priceHtml=p=>`${rs(p.price)}${p.mrp&&p.mrp>p.price?`<s>${rs(p.mrp)}</s>`:''}`;
+const cut=p=>p.mrp&&p.mrp>p.price;
+const priceHtml=p=>`${rs(p.price)}${cut(p)?`<s aria-label="Regular price ${rs(p.mrp)}">${rs(p.mrp)}</s>`:''}`;
+const offer=p=>cut(p)&&C.OFFER_LABEL&&!p.sample;
 
 if(C.EMAIL)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+C.EMAIL;if(a.textContent.includes('@'))a.textContent=C.EMAIL});
 if(C.PHONE){const nice='+'+C.PHONE.slice(0,2)+' '+C.PHONE.slice(2,7)+' '+C.PHONE.slice(7);$('c-wa').href='https://wa.me/'+C.PHONE;$('c-wa').textContent=nice}
@@ -375,6 +380,7 @@ function renderHome(){
  $('grid').innerHTML=list.length?list.map(p=>`<div class="p">
   ${p.sample?'<span class="sample">Sample</span>':''}
   <a class="cover" href="#/p/${esc(p.id)}">${pic(p)}<div class="tx"><span class="tag">${esc(cat(p.category).name)}</span><span class="nm">${esc(p.name)}</span>${sizeText(p)?`<span class="sz">${(p.size||[]).filter(n=>n>0).join(' × ')} cm</span>`:''}</div></a>
+  ${offer(p)?`<span class="offer">${esc(C.OFFER_LABEL)}</span>`:''}
   <div class="row"><span class="price">${priceHtml(p)}</span>${p.sample?'':p.inStock===false?'<span class="tag">Sold out</span>':usesRzp(p)?`<a class="add" href="#/p/${esc(p.id)}" style="display:inline-grid;place-items:center;text-decoration:none">Buy now</a>`:`<button class="add" type="button" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to bag">Add</button>`}</div>
  </div>`).join(''):'<p class="empty">New products are coming soon.</p>';
 }
@@ -398,6 +404,7 @@ function renderProduct(id){
   <span class="tag">${esc(cat(p.category).name)}</span>
   <h1>${esc(p.name)}</h1>
   <div class="price">${priceHtml(p)}</div>
+  ${offer(p)?`<p class="offer-note"><b>${esc(C.OFFER_LABEL)}</b>${C.OFFER_NOTE?' '+esc(C.OFFER_NOTE):''}</p>`:''}
   ${sizeText(p)?`<p class="size"><b>Size:</b> ${sizeText(p)}</p>`:''}
   <p>${esc(p.desc)}</p>
   ${p.details&&p.details.length?`<ul>${p.details.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
