@@ -40,7 +40,7 @@ window.VEDZO = {
   // Added to the bag total. FREE_DELIVERY_ABOVE: orders of this much or more get free delivery (0 = never free).
   // Set DELIVERY_FEE to 0 to go back to "we confirm the delivery charge when we reply".
   DELIVERY_FEE: 99,
-  FREE_DELIVERY_ABOVE: 1999,
+  FREE_DELIVERY_ABOVE: 0,
 
   // ===== Order system (Google Apps Script web app on the private "Vedzo – Orders" sheet) =====
   // Paste the web app URL (https://script.google.com/macros/s/.../exec). With it, orders save straight
@@ -68,51 +68,27 @@ window.VEDZO = {
   // A category only shows on the shop once it has at least one product.
   products: [
     {
-      id: 'ganesha-figurine', sample: true, size: [10, 8, 15],
-      name: 'Resin Ganesha figurine', category: 'statues', price: 1499,
-      img: '', art: 'statue', bg: '#EFE8F7',
-      desc: 'A hand-poured resin Ganesha, finished by hand in Kerala. A favourite for housewarmings and Diwali. Each piece is slightly different.',
-      details: ['Handmade epoxy resin', 'About 15 cm tall', 'Packed in a rigid gift box'],
+      id: 'brown-buddha-statue', size: [28, 12, 33],
+      name: 'Brown Buddha Statue', category: 'statues', price: 2699,
+      img: 'img/products/brown-buddha-statue.jpg', art: 'statue', bg: '#EFE8F7',
+      desc: 'A calm Buddha bust with closed eyes, a beaded necklace and a glossy brown and copper finish. A strong centrepiece for a living room, study or meditation corner, and a thoughtful housewarming gift.',
+      details: ['Glossy brown and copper finish', '33 cm tall, 28 cm wide', 'Weighs about 3 kg'],
       razorpay: ''
     },
     {
-      id: 'kathakali-showpiece', sample: true, size: [14, 6, 18],
-      name: 'Kathakali face showpiece', category: 'statues', price: 1799,
-      img: '', art: 'statue', bg: '#FBEBD3',
-      desc: 'A Kathakali face in handmade resin, a little piece of Kerala for a shelf or desk.',
-      details: ['Handmade epoxy resin', 'About 18 cm tall', 'Packed in a rigid gift box'],
+      id: 'kathakali-face-showpiece', size: [25, 16, 44],
+      name: 'Kathakali Face Showpiece', category: 'statues', price: 1799,
+      img: 'img/products/kathakali-face-showpiece.jpg', art: 'statue', bg: '#FBEBD3',
+      desc: 'A Kathakali face with a tall, detailed headdress and round halo, in an antique gold and copper finish on a black stand. A piece of Kerala for your shelf, entrance or office.',
+      details: ['Antique gold and copper finish, black stand', '44 cm tall, 25 cm wide', 'Weighs about 1 kg'],
       razorpay: ''
     },
     {
-      id: 'ocean-paperweight', sample: true, size: [8, 8, 5],
-      name: 'Ocean resin paperweight', category: 'statues', price: 699,
-      img: '', art: 'jar', bg: '#DCE7EA',
-      desc: 'Waves of blue and white set in clear resin. Desk décor and an easy corporate gift.',
-      details: ['Handmade epoxy resin', 'About 8 cm across', 'Gift-wrapped on request'],
-      razorpay: ''
-    },
-    {
-      id: 'keychains-10', sample: true, size: [4, 3, 1],
-      name: 'Mini resin keychains, pack of 10', category: 'return-gifts', price: 899,
-      img: '', art: 'gift', bg: '#E2F1E7',
-      desc: 'Small handmade resin keychains for birthday, wedding and housewarming return gifts. Packs of 25 and 50 on request.',
-      details: ['10 keychains, mixed colours', 'Individually bagged', 'Bulk packs on request'],
-      razorpay: ''
-    },
-    {
-      id: 'festive-box', sample: true, size: [25, 20, 10],
-      name: 'Festive gift box', category: 'hampers', price: 1299,
-      img: '', art: 'gift', bg: '#FBEBD3',
-      desc: 'A small resin figurine, a candle, a coaster and a card, packed and ready to give.',
-      details: ['Resin figurine, candle, coaster, card', 'Ships wrapped', 'Corporate orders welcome'],
-      razorpay: ''
-    },
-    {
-      id: 'name-keepsake', sample: true, size: [12, 2, 8],
-      name: 'Name keepsake in resin', category: 'personalised', price: 999,
-      img: '', art: 'box', bg: '#EFE8F7',
-      desc: 'A name, initials or a date set in resin. Made to order, so it takes a little longer to dispatch. Add the text in the order note.',
-      details: ['Made to order', 'Your text in the order note', 'Dispatch in 7 to 10 days'],
+      id: 'golden-buddha', size: [20, 12, 25],
+      name: 'Golden Buddha', category: 'statues', price: 1349,
+      img: 'img/products/golden-buddha.jpg', art: 'statue', bg: '#FBEBD3',
+      desc: 'A seated Buddha with one hand raised in blessing, in a glossy gold finish. Sized for a shelf, desk or pooja room, and easy to gift. Expect a few small marks in the gold paint at the base and in the folds of the robe.',
+      details: ['Glossy gold finish', '25 cm tall, 20 cm wide', 'Weighs about 1 kg'],
       razorpay: ''
     }
   ]
