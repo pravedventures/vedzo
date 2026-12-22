@@ -92,11 +92,11 @@ window.VEDZO = {
       razorpay: ''
     },
     {
-      id: 'baby-krishna-with-butter-pot', size: [0, 0, 20],
+      id: 'baby-krishna-with-butter-pot', size: [14, 28, 20],
       name: 'Baby Krishna with Butter Pot', category: 'statues', price: 1799,
       img: 'img/products/baby-krishna-butter-pot.jpg', art: 'statue', bg: '#E2F1E7',
       desc: "Baby Krishna kneeling beside his butter pot, with a peacock feather in his headband, painted in bright colours on a dark brown base. A sweet gift for a pooja room, a child's room or Janmashtami. This piece has a small unpainted white mark at the back of the waist, as seen in the photo.",
-      details: ['Painted in bright colours, dark brown base', 'About 20 cm tall', 'Weighs about 500 g'],
+      details: ['Painted in bright colours, dark brown base', '20 cm tall, 14 cm wide, 28 cm deep', 'Weighs about 500 g'],
       razorpay: ''
     }
   ]
