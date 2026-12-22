@@ -77,7 +77,7 @@ window.VEDZO = {
       name: 'Brown Buddha Statue', category: 'statues', price: 1499, mrp: 2699,
       img: 'img/products/brown-buddha-statue.jpg', art: 'statue', bg: '#EFE8F7',
       desc: 'A calm Buddha bust with closed eyes, a beaded necklace and a glossy brown and copper finish. A strong centrepiece for a living room, study or meditation corner, and a thoughtful housewarming gift.',
-      details: ['Glossy brown and copper finish', '33 cm tall, 28 cm wide', 'Weighs about 3 kg'],
+      details: ['Handmade in resin', 'Glossy brown and copper finish', '33 cm tall, 28 cm wide', 'Weighs about 3 kg'],
       razorpay: ''
     },
     {
@@ -85,7 +85,7 @@ window.VEDZO = {
       name: 'Kathakali Face Showpiece', category: 'statues', price: 999, mrp: 1799,
       img: 'img/products/kathakali-face-showpiece.jpg', art: 'statue', bg: '#FBEBD3',
       desc: 'A Kathakali face with a tall, detailed headdress and round halo, in an antique gold and copper finish on a black stand. A piece of Kerala for your shelf, entrance or office.',
-      details: ['Antique gold and copper finish, black stand', '44 cm tall, 25 cm wide', 'Weighs about 1 kg'],
+      details: ['Handmade in resin', 'Antique gold and copper finish, black stand', '44 cm tall, 25 cm wide', 'Weighs about 1 kg'],
       razorpay: ''
     },
     {
@@ -93,7 +93,7 @@ window.VEDZO = {
       name: 'Golden Buddha', category: 'statues', price: 799, mrp: 1349,
       img: 'img/products/golden-buddha.jpg', art: 'statue', bg: '#FBEBD3',
       desc: 'A seated Buddha with one hand raised in blessing, in a glossy gold finish. Sized for a shelf, desk or pooja room, and easy to gift. Expect a few small marks in the gold paint at the base and in the folds of the robe.',
-      details: ['Glossy gold finish', '25 cm tall, 20 cm wide', 'Weighs about 1 kg'],
+      details: ['Handmade in resin', 'Glossy gold finish', '25 cm tall, 20 cm wide', 'Weighs about 1 kg'],
       razorpay: ''
     },
     {
@@ -101,7 +101,7 @@ window.VEDZO = {
       name: 'Baby Krishna with Butter Pot', category: 'statues', price: 999, mrp: 1799,
       img: 'img/products/baby-krishna-butter-pot.jpg', art: 'statue', bg: '#E2F1E7',
       desc: "Baby Krishna kneeling beside his butter pot, with a peacock feather in his headband, painted in bright colours on a dark brown base. A sweet gift for a pooja room, a child's room or Janmashtami. This piece has a small unpainted white mark at the back of the waist, as seen in the photo.",
-      details: ['Painted in bright colours, dark brown base', '20 cm tall, 14 cm wide, 28 cm deep', 'Weighs about 500 g'],
+      details: ['Handmade in resin', 'Painted in bright colours, dark brown base', '20 cm tall, 14 cm wide, 28 cm deep', 'Weighs about 500 g'],
       razorpay: ''
     }
   ]
