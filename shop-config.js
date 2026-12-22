@@ -90,6 +90,14 @@ window.VEDZO = {
       desc: 'A seated Buddha with one hand raised in blessing, in a glossy gold finish. Sized for a shelf, desk or pooja room, and easy to gift. Expect a few small marks in the gold paint at the base and in the folds of the robe.',
       details: ['Glossy gold finish', '25 cm tall, 20 cm wide', 'Weighs about 1 kg'],
       razorpay: ''
+    },
+    {
+      id: 'baby-krishna-with-butter-pot', size: [0, 0, 20],
+      name: 'Baby Krishna with Butter Pot', category: 'statues', price: 1799,
+      img: 'img/products/baby-krishna-butter-pot.jpg', art: 'statue', bg: '#E2F1E7',
+      desc: "Baby Krishna kneeling beside his butter pot, with a peacock feather in his headband, painted in bright colours on a dark brown base. A sweet gift for a pooja room, a child's room or Janmashtami. This piece has a small unpainted white mark at the back of the waist, as seen in the photo.",
+      details: ['Painted in bright colours, dark brown base', 'About 20 cm tall', 'Weighs about 500 g'],
+      razorpay: ''
     }
   ]
 };
