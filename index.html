@@ -142,6 +142,16 @@ code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:15px}
 .gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:24px;border:1px solid var(--line);scrollbar-width:none}
 .gal-track::-webkit-scrollbar{display:none}
 .gal-track .pic{flex:0 0 100%;scroll-snap-align:center;border:0;border-radius:0}
+.can-zoom{position:relative;cursor:zoom-in}
+.z-open{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:8px 14px;background:var(--teal);color:#fff;font:700 13px/1.2 inherit;font-family:inherit;cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:100;background:#F7F4EE;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.zoom[hidden],.zoom [hidden]{display:none}
+.zoom>img{grid-area:1/1;max-width:100vw;max-height:100vh;max-height:100dvh;cursor:grab;will-change:transform;-webkit-user-drag:none}
+.zoom button{border:0;border-radius:50%;width:48px;height:48px;background:var(--teal);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.zoom button:disabled{opacity:.35;cursor:default}
+.z-x{position:absolute;top:14px;right:14px}
+.z-p,.z-n{position:absolute;top:calc(50% - 24px)}.z-p{left:10px}.z-n{right:10px}
+.z-bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;padding:6px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--teal);font-size:14px;box-shadow:0 4px 16px rgba(15,61,71,.18)}
 .thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .thumbs button{width:64px;height:64px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer}
 .thumbs button[aria-current]{border-color:var(--pur)}
@@ -309,6 +319,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 
 <script>/* Fresh product list each minute, so phones don't show an old saved copy */document.write('<script src="shop-config.js?t='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
 <script src="js/qrcode.js" defer></script>
+<script src="js/zoom.js?v=1"></script>
 <script>
 window.VEDZO_BOOT=function(){
 const TEST=/[?&]test\b/.test(location.search);
@@ -398,6 +409,7 @@ function renderProduct(id){
   if(/^https?:\/\//.test(r))$('rzp').innerHTML=`<a class="btn full" href="${esc(r)}" rel="noopener">Buy now</a>`;
   else{const f=document.createElement('form'),s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/payment-button.js';s.dataset.payment_button_id=r;s.async=true;f.appendChild(s);$('rzp').appendChild(f)}
  }
+ if(window.vedzoZoom)window.vedzoZoom($('pd'));
  const g=$('gal');
  if(g){const th=[...$('pd').querySelectorAll('[data-g]')];
   th.forEach(b=>b.onclick=()=>g.scrollTo({left:g.clientWidth*Number(b.dataset.g),behavior:'smooth'}));
