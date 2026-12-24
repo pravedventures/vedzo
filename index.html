@@ -109,7 +109,17 @@ h2{font-size:clamp(30px,4vw,46px)}
 .offer{justify-self:start;padding:3px 12px;border-radius:999px;background:#F3DDB9;font-size:13px;font-weight:700}
 .sample{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--teal);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;pointer-events:none}
 .empty{color:var(--mute)}
-@media(min-width:901px){.shelf a{aspect-ratio:3/4.5}}
+@media(min-width:901px){.shelf a{aspect-ratio:3/4.5}
+ /* fill the hero's height: arches grow to the top, with name and price in the empty dome */
+ .hero .shelf{align-self:stretch;display:flex;align-items:flex-end;min-height:0}
+ .hero .shelf a{flex:1 1 0;aspect-ratio:auto;height:80%;flex-direction:column;justify-content:space-between;color:var(--ink)}
+ .hero .shelf a.mid{flex-grow:1.3;height:100%}
+ .hero .shelf img{transform:scale(1.5);transform-origin:50% 100%}
+ .hero .shelf a{justify-content:flex-start;gap:0}
+ .hero .shelf a .tag{flex:1}
+ .hero .shelf .tag{display:block;text-align:center;padding:34% 10px 0;font:600 clamp(15px,1.4vw,19px)/1.2 var(--head);color:var(--teal)}
+ .shelf .tag i{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--gold);color:var(--teal);font:800 clamp(14px,1.2vw,17px)/1.4 var(--body);font-style:normal}}
+.shelf .tag{display:none}
 @media(prefers-reduced-motion:reduce){.p{transition:none}.p:hover{transform:none}}
 
 .how{background:var(--teal);color:var(--cream)}
@@ -426,7 +436,7 @@ const addToBag=(id,q=1)=>{lastOrder=null;bag[id]=Math.min(20,(bag[id]||0)+q);sav
 
 /* hero: up to three real products with photos, and the offer line */
 {const h=P.filter(p=>!p.sample&&!p.testOnly&&p.inStock!==false&&imgs(p).length),pick=h.length>2?[h[1],h[0],h[h.length-1]]:h.slice(0,1);
- $('shelf').innerHTML=pick.map((p,i)=>`<a href="#/p/${esc(p.id)}" class="${pick.length<3||i===1?'mid':''}"><img src="${esc(imgs(p)[0])}" alt="${esc(p.name)}"></a>`).join('');
+ $('shelf').innerHTML=pick.map((p,i)=>`<a href="#/p/${esc(p.id)}" class="${pick.length<3||i===1?'mid':''}"><span class="tag" aria-hidden="true">${esc(p.name)}<br><i>${rs(p.price)}</i></span><img src="${esc(imgs(p)[0])}" alt="${esc(p.name)}"></a>`).join('');
  if(pick.length<3)$('shelf').style.gridTemplateColumns='minmax(0,300px)';
  if(P.some(offer)){$('hero-offer').hidden=false;$('hero-offer').textContent=C.OFFER_LABEL+'s '+String(C.OFFER_NOTE||'').split('.')[0]}
  if(FEE)$('t-fee').textContent='Delivery '+rs(FEE)+' per order, with tracking';
