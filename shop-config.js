@@ -90,9 +90,12 @@ window.VEDZO = {
     },
     {
       id: 'golden-buddha', size: [20, 12, 25],
-      name: 'Golden Buddha', category: 'statues', price: 799, mrp: 1349,
-      img: 'img/products/golden-buddha.jpg', art: 'statue', bg: '#FBEBD3',
-      desc: 'A seated Buddha with one hand raised in blessing, in a glossy gold finish. Sized for a shelf, desk or pooja room, and easy to gift. Expect a few small marks in the gold paint at the base and in the folds of the robe.',
+      name: 'Blessing Buddha Statue', category: 'statues', price: 799, mrp: 1349,
+      img: 'img/products/golden-buddha.jpg',
+      images: ['img/products/golden-buddha.jpg', 'img/products/golden-buddha-shelf.jpg'],
+      captions: ['', 'Bronze version at home. This item is gold.'],
+      art: 'statue', bg: '#FBEBD3',
+      desc: 'A seated Buddha with one hand raised in blessing, in a glossy gold finish. Sized for a shelf, desk or pooja room, and easy to gift. Expect a few small marks in the gold paint at the base and in the folds of the robe. The second photo shows the same design in a bronze finish; the piece you order here is gold.',
       details: ['Handmade in resin', 'Glossy gold finish', '25 cm tall, 20 cm wide', 'Weighs about 1 kg'],
       razorpay: ''
     },

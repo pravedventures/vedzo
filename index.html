@@ -178,6 +178,7 @@ code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:15px}
 .gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:24px;border:1px solid var(--line);scrollbar-width:none}
 .gal-track::-webkit-scrollbar{display:none}
 .gal-track .pic{flex:0 0 100%;scroll-snap-align:center;border:0;border-radius:0}
+.gal .cap{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 150px);border-radius:12px;padding:6px 12px;background:rgba(255,255,255,.92);color:var(--teal);font-size:13px;font-weight:600;line-height:1.35}
 .can-zoom{position:relative;cursor:zoom-in}
 .z-open{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:8px 14px;background:var(--teal);color:#fff;font:700 13px/1.2 inherit;font-family:inherit;cursor:zoom-in}
 .zoom{position:fixed;inset:0;z-index:100;background:#F7F4EE;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -407,7 +408,7 @@ const ART={
 const imgs=p=>(p.images&&p.images.length?p.images:(p.img?[p.img]:[]));
 const pic=p=>{const im=imgs(p)[0];return im?`<div class="pic photo"><img src="${esc(im)}" alt="${esc(p.name)}" loading="lazy"></div>`:`<div class="pic" style="background:${esc(p.bg||'#EFE8F7')}">${ART[p.art]||ART.box}</div>`};
 const sizeText=p=>{const z=(p.size||[]).filter(n=>n>0);return z.length===3?`${z.join(' × ')} cm (L × B × H)`:z.length?z.join(' × ')+' cm':''};
-const gallery=p=>{const list=imgs(p);if(list.length<2)return pic(p);return `<div class="gal"><div class="gal-track" id="gal" tabindex="0" aria-label="Photos of ${esc(p.name)}">${list.map((u,i)=>`<div class="pic photo"><img src="${esc(u)}" alt="${esc(p.name)}, photo ${i+1} of ${list.length}" ${i?'loading="lazy"':''}></div>`).join('')}</div><div class="thumbs">${list.map((u,i)=>`<button type="button" data-g="${i}" aria-label="Show photo ${i+1}" ${i?'':'aria-current="true"'}><img src="${esc(u)}" alt=""></button>`).join('')}</div></div>`};
+const gallery=p=>{const list=imgs(p);if(list.length<2)return pic(p);return `<div class="gal"><div class="gal-track" id="gal" tabindex="0" aria-label="Photos of ${esc(p.name)}">${list.map((u,i)=>`<div class="pic photo"><img src="${esc(u)}" alt="${esc(p.name)}, photo ${i+1} of ${list.length}" ${i?'loading="lazy"':''}>${p.captions&&p.captions[i]?`<span class="cap">${esc(p.captions[i])}</span>`:''}</div>`).join('')}</div><div class="thumbs">${list.map((u,i)=>`<button type="button" data-g="${i}" aria-label="Show photo ${i+1}" ${i?'':'aria-current="true"'}><img src="${esc(u)}" alt=""></button>`).join('')}</div></div>`};
 const cut=p=>p.mrp&&p.mrp>p.price;
 const priceHtml=p=>`${rs(p.price)}${cut(p)?`<s aria-label="Regular price ${rs(p.mrp)}">${rs(p.mrp)}</s>`:''}`;
 const offer=p=>cut(p)&&C.OFFER_LABEL&&!p.sample;
