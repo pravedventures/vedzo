@@ -65,6 +65,11 @@ h2{font-size:clamp(30px,4vw,46px)}
 .hero{background:var(--pur);color:#fff;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,3vw,56px);align-items:end;padding-top:clamp(32px,5vw,64px)}
 .hero .txt{align-self:center;padding-bottom:clamp(32px,5vw,64px)}
+.promise{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;max-width:40ch;margin:-8px 0 26px;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.14);border:2px solid var(--gold);color:var(--cream);font-size:16px;line-height:1.4}
+.promise svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3}
+.promise b{font:600 19px/1.25 var(--head);color:#fff}
+.nopay{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#E2F1E7;border:1px solid #bfe0cc;color:var(--teal);font-size:15px;line-height:1.4}
+.nopay svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:#2e7d4f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;margin:0 0 18px;border-radius:999px;background:var(--cream);color:var(--teal);font-size:14px;font-weight:700}
 .pill[hidden]{display:none}
 .pill::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
@@ -109,7 +114,7 @@ h2{font-size:clamp(30px,4vw,46px)}
 
 .how{background:var(--teal);color:var(--cream)}
 .how .sub{color:#d6e1de}
-.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);list-style:none;margin:0;padding:0}
+.how-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);list-style:none;margin:0;padding:0}
 .how-steps li{background:var(--teal2);border-radius:28px;padding:clamp(20px,2.4vw,30px);color:#d6e1de}
 .how-steps b{display:block;font:600 24px/1.2 var(--head);color:var(--cream);margin:16px 0 6px}
 .how-steps em{font:600 24px/1 var(--head);display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--gold);color:var(--teal)}
@@ -253,6 +258,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
    <p class="pill" id="hero-offer" hidden></p>
    <h1>Gifts that feel handmade.<br>Because they are.</h1>
    <p>Handmade resin statues and showpieces from Kerala. Picked for you. Delivered to you.</p>
+   <div class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 11.5l2 2 4-4"/></svg><b>Nothing to pay when you order.</b><span>We make your piece, send you videos of it being made and photos of the finished piece. You pay only if you love it.</span></div>
    <div class="row"><a class="btn gold" href="#shop" data-scroll>Start shopping</a><a class="btn ghost" href="#/help">How ordering works</a></div>
   </div>
   <div class="shelf" id="shelf"></div>
@@ -261,7 +267,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
  <div class="trust"><ul class="w">
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><b>Handmade</b>Resin pieces from Kerala</span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>All over India</b><span id="t-fee">Sent by courier with tracking</span></span></li>
-  <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 12l2 2 3.5-4"/></svg><span><b id="t-pay">Pay by UPI</b><span id="t-pay2">Only after we confirm your order</span></span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 12l2 2 3.5-4"/></svg><span><b id="t-pay">Pay only if you love it</b><span id="t-pay2">See photos and videos first, then pay by UPI</span></span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 11.5l2 2 4-4"/></svg><span><b>Arrived damaged?</b><a href="#/help/returns">Replaced or refunded</a></span></li>
  </ul></div>
 
@@ -274,7 +280,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 
  <section class="how"><div class="w">
   <h2>How Vedzo works</h2>
-  <p class="sub">Three steps from tap to door.</p>
+  <p class="sub">You see your piece before you pay a single rupee.</p>
   <ol class="how-steps" id="steps"></ol>
  </div></section>
 
@@ -319,24 +325,31 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
  <div class="toc"><a href="#/help/ordering">Ordering and payment</a><a href="#/help/delivery">Delivery</a><a href="#/help/returns">Returns and refunds</a><a href="#/help/privacy">Privacy</a><a href="#/help/terms">Terms</a><a href="#/help/contact">Contact</a><a href="#/help/grievance">Grievance Officer</a></div>
 
  <h2 id="h-ordering">Ordering and payment</h2>
- <p>Add what you like to your bag, fill in your delivery details and tap <b>Place order</b>. You get an order reference straight away. Within one working day we check stock and confirm the total and the expected delivery date, and you can see it on <a href="#/track">Track my order</a>.</p>
- <p id="pay-help">Once we confirm, you pay by UPI using any UPI app (Google Pay, PhonePe, Paytm or your bank's app). We start packing as soon as the payment reaches us, and we send you a receipt.</p>
- <p>Pay only the exact total we confirm, only to the UPI ID shown on this website, and put your order reference in the payment note. You can see what you owe, and whether we have received it, on <a href="#/track">Track my order</a>.</p>
+ <p><b>You don't pay anything when you order.</b> Add what you like to your bag, fill in your delivery details and tap <b>Place order</b>. You get an order reference straight away.</p>
+ <ol>
+  <li><b>We confirm.</b> Within one working day we confirm your order, the total and when it will be ready.</li>
+  <li><b>We make it.</b> Your piece is handmade for you. We send you videos while it is being made.</li>
+  <li><b>You approve.</b> Before packing, we send photos of the finished piece. They also appear on <a href="#/track">Track my order</a>.</li>
+  <li><b>You pay, only if you love it.</b> Then the payment QR appears on Track my order. If you are not happy with the piece, tell us: you can ask for a change, or cancel and pay nothing.</li>
+  <li><b>We ship it</b> with tracking as soon as the payment reaches us.</li>
+ </ol>
+ <p id="pay-help">You pay by UPI with any UPI app (Google Pay, PhonePe, Paytm or your bank's app).</p>
+ <p>Pay only after you have seen and approved your piece, only the exact total shown on <a href="#/track">Track my order</a>, only to the UPI ID shown on this website, and put your order reference in the payment note.</p>
  <p>We never ask for your card details, UPI PIN or OTP, and we never send you a UPI "collect" request. Nobody from Vedzo will ever ask for them. If someone does, don't pay, and email <a href="mailto:support@praved.co.in">support@praved.co.in</a>.</p>
 
  <h2 id="h-delivery">Delivery</h2>
- <p>We deliver across India through trusted courier partners. We confirm the expected date before you pay. Once your order ships, the courier and tracking link appear on <a href="#/track">Track my order</a>.</p>
+ <p>We deliver across India through trusted courier partners. Because each piece is made for you, we tell you when it will be ready when we confirm your order, and we ship it as soon as you approve and pay. Once your order ships, the courier and tracking link appear on <a href="#/track">Track my order</a>.</p>
  <p id="del-fee"></p>
 
  <h2 id="h-returns">Returns and refunds</h2>
  <p>If an item arrives damaged, wrong or missing, tell us within 48 hours of delivery and we will replace it or refund you in full. Please record a short video while you open the parcel, without cuts, starting with the sealed parcel and its label. We need that unboxing video, plus a photo of the item, for any breakage or missing-item claim, because resin pieces are fragile and the courier asks for it. Handmade pieces vary slightly from the photos; that isn't a defect. Food items can't be returned once opened, for hygiene reasons. Refunds go back by UPI to the account you paid from within 5 to 7 working days of approval, and the refund and its reference show on <a href="#/track">Track my order</a>.</p>
- <p>You can cancel an order any time before it ships for a full refund.</p>
+ <p>Before you pay, you can cancel at no cost: just tell us. After paying, you can still cancel before it ships for a full refund.</p>
 
  <h2 id="h-privacy">Privacy</h2>
  <p>We use your name, phone number, email and address only to deliver your order and to talk to you about it. We share your address only with the courier that delivers it. We don't sell your details or send you marketing unless you ask for it. This site does not use tracking cookies; your bag is saved only in your own browser. To see or delete the details we hold about you, email us.</p>
 
  <h2 id="h-terms">Terms</h2>
- <p>Vedzo is run by PraVed Ventures. Prices are in Indian rupees and include taxes unless we say otherwise; delivery is charged separately. Product photos are for illustration and items may vary slightly. An order is accepted once we confirm it and receive payment. If we can't fulfil an order after you have paid, we refund you in full. These terms are governed by the laws of India.</p>
+ <p>Vedzo is run by PraVed Ventures. Prices are in Indian rupees and include taxes unless we say otherwise; delivery is charged separately. Product photos are for illustration and items may vary slightly. We make each piece after you order, and you pay only after you have seen photos of the finished piece and approved it. The sale is complete once you pay. If we can't fulfil an order after you have paid, we refund you in full. These terms are governed by the laws of India.</p>
 
  <h2 id="h-contact">Contact</h2>
  <p>Email: <a id="c-mail" href="mailto:info@praved.co.in">info@praved.co.in</a><span class="wa-only"><br>WhatsApp: <a id="c-wa" href="#"></a></span><br>Instagram: <a href="https://www.instagram.com/praved_ventures/">@praved_ventures</a></p>
@@ -394,7 +407,7 @@ if(C.PHONE){const nice='+'+C.PHONE.slice(0,2)+' '+C.PHONE.slice(2,7)+' '+C.PHONE
 else document.querySelectorAll('.wa-only').forEach(e=>e.hidden=true);
 if(P.some(p=>p.sample))$('preview').hidden=false;
 if(TEST){$('preview').hidden=false;$('preview').textContent='Test mode: sample products can be ordered here, and orders are marked TEST. Customers never see this.'}
-if(C.UPI_ID)$('pay-help').textContent='Once we confirm, you pay by UPI to '+C.UPI_ID+' ('+C.UPI_NAME+') using any UPI app (Google Pay, PhonePe, Paytm or your bank\'s app). We start packing as soon as the payment reaches us, and we send you a receipt.';
+if(C.UPI_ID)$('pay-help').textContent='Once you approve your piece, you pay by UPI to '+C.UPI_ID+' ('+C.UPI_NAME+') with any UPI app (Google Pay, PhonePe, Paytm or your bank\'s app). We ship as soon as the payment reaches us.';
 const FEE=Number(C.DELIVERY_FEE)||0,FREE=Number(C.FREE_DELIVERY_ABOVE)||0;
 const delFor=t=>(FREE&&t>=FREE)||(TEST&&Object.keys(bag).length&&Object.keys(bag).every(k=>(byId(k)||{}).testOnly))?0:FEE;
 $('del-fee').textContent=FEE?'Delivery is '+rs(FEE)+' per order anywhere in India'+(FREE?', and free on orders of '+rs(FREE)+' or more':'')+'. For a remote pincode or a large order we tell you before you pay if it costs more.':'';
@@ -435,7 +448,7 @@ function renderHome(){
 }
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;filter=b.dataset.cat;renderHome()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;addToBag(b.dataset.add);b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to bag',1400)});
-$('steps').innerHTML=[['Pick','Browse our handmade range and add what you like to your bag. Add a gift message in the note if you like.'],['Order',RZP?'Pay securely in a few taps by UPI, card or net banking.':'Fill in your address and place the order. We confirm it, then you pay by UPI.'],['Delivered','We pack it with care and send it to your door, with tracking.']].map(([a,b],i)=>`<li><em>${i+1}</em><b>${a}</b><span>${b}</span></li>`).join('');
+$('steps').innerHTML=(RZP?[['Pick','Browse our handmade range and add what you like to your bag.'],['Order','Pay securely in a few taps by UPI, card or net banking.'],['We make it','Your piece is handmade in Kerala.'],['Delivered','We pack it with care and send it to your door, with tracking.']]:[['Order, pay nothing','Add what you like to your bag and place the order with your address. No payment, no card, no advance.'],['We make it','Your piece is handmade for you in Kerala. We send you videos while it is being made.'],['You approve','We send photos of the finished piece before packing. Love it? Pay by UPI. Not happy? Tell us, and you owe nothing.'],['Delivered','We pack it with care and ship it to your door, with tracking.']]).map(([a,b],i)=>`<li><em>${i+1}</em><b>${a}</b><span>${b}</span></li>`).join('');
 
 /* product page */
 function renderProduct(id){
@@ -458,7 +471,7 @@ function renderProduct(id){
   <p>${esc(p.desc)}</p>
   ${p.details&&p.details.length?`<ul>${p.details.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
   <div class="buy">${buy}</div>
-  <p class="paynote">${usesRzp(p)?'Secure checkout by Razorpay: UPI, cards, net banking and wallets.':'Place your order, we confirm it within one working day, and then you pay by UPI.'} ${FEE?'Delivery is '+rs(FEE)+' per order.':esc(C.DELIVERY_NOTE)}</p>
+  <p class="paynote">${usesRzp(p)?'Secure checkout by Razorpay: UPI, cards, net banking and wallets.':'<b>Nothing to pay now.</b> We make your piece and send you photos and videos. You pay by UPI only after you approve it.'} ${FEE?'Delivery is '+rs(FEE)+' per order.':esc(C.DELIVERY_NOTE)}</p>
  </div></div>`;
  if(usesRzp(p)){
   const r=String(p.razorpay);
@@ -492,7 +505,8 @@ function renderBag(){
   ${FEE?`<div class="sum"><span>Delivery</span><span>${del?rs(del):'Free'}</span></div>
   ${FREE&&!del?'':FREE?`<p style="margin:0;color:var(--mute);font-size:14px">Free delivery on orders of ${rs(FREE)} or more.</p>`:''}
   <div class="sum" style="font-size:20px"><b>Total</b><b>${rs(total+del)}</b></div>`:''}
-  <p style="margin:0;color:var(--mute);font-size:14px">${FEE?'We confirm stock before you pay. For a remote pincode we tell you first if delivery costs more.':esc(C.DELIVERY_NOTE)}</p>
+  <p style="margin:0;color:var(--mute);font-size:14px">${FEE?'For a remote pincode we tell you first if delivery costs more.':esc(C.DELIVERY_NOTE)}</p>
+  ${RZP?'':`<div class="nopay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>You pay nothing now.</b> We make your piece, send you photos and videos, and you pay only if you love it.</span></div>`}
   <form class="co" id="co" novalidate>
    <label>Your name<input name="name" autocomplete="name" required value="${esc(saved.name)}"></label>
    <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(saved.phone)}"></label>
@@ -502,7 +516,7 @@ function renderBag(){
    <label>Note (optional)<input name="note" placeholder="Gift message, delivery time..."></label>
    <p id="co-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p>
    ${C.PHONE?(C.ORDER_API?'<button class="btn full" type="submit" value="mail">Place order</button><button class="btn wa full" type="submit" value="wa">Or send it on WhatsApp</button>':'<button class="btn wa full" type="submit" value="wa">Send order on WhatsApp</button><button class="btn ghost full" type="submit" value="mail">Send order by email</button>'):`<button class="btn full" type="submit" value="mail">${C.ORDER_API?'Place order':'Send order by email'}</button>`}
-   <p style="margin:0;font-size:13px;color:var(--mute)">You don't pay now. We confirm your order first. See our <a href="#/help/delivery">delivery</a> and <a href="#/help/returns">returns</a> policies.</p>
+   <p style="margin:0;font-size:13px;color:var(--mute)">No payment now. You approve your piece before you pay. See our <a href="#/help/delivery">delivery</a> and <a href="#/help/returns">returns</a> policies.</p>
   </form>
  </div></div>`;
  $('bag').querySelectorAll('[data-bq]').forEach(b=>b.onclick=()=>{bag[b.dataset.id]=Math.min(20,bag[b.dataset.id]+Number(b.dataset.bq));save();renderBag()});
@@ -518,13 +532,20 @@ function renderBag(){
   localStorage.setItem('vedzo-me',JSON.stringify({name:d.name,phone:d.phone,email:d.email,addr:d.addr,city:d.city,pin:d.pin}));
   const t=new Date(),ref='VZ-'+String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'-'+Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
   const dl=FEE?`\nDelivery: ${del?rs(del):'Free'}\nTotal: ${rs(total+del)}`:' (plus delivery)';
-  const text=(TEST?'*** TEST ORDER, please ignore ***\n':'')+`Hello Vedzo, I'd like to order (ref ${ref}):\n\n`+lines.map(l=>`• ${l.p.name} × ${l.q} = ${rs(l.p.price*l.q)}`).join('\n')+`\n\nItems total: ${rs(total)}${dl}\n\nName: ${d.name}\nMobile: ${d.phone}${d.email?'\nEmail: '+d.email:''}\nAddress: ${d.addr}, ${d.city} ${d.pin}`+(d.note?`\nNote: ${d.note}`:'')+(FEE?'\n\nPlease confirm my order and how to pay.':'\n\nPlease confirm the delivery charge and how to pay.');
+  const text=(TEST?'*** TEST ORDER, please ignore ***\n':'')+`Hello Vedzo, I'd like to order (ref ${ref}):\n\n`+lines.map(l=>`• ${l.p.name} × ${l.q} = ${rs(l.p.price*l.q)}`).join('\n')+`\n\nItems total: ${rs(total)}${dl}\n\nName: ${d.name}\nMobile: ${d.phone}${d.email?'\nEmail: '+d.email:''}\nAddress: ${d.addr}, ${d.city} ${d.pin}`+(d.note?`\nNote: ${d.note}`:'')+(FEE?'\n\nPlease confirm my order. I will pay after I see the finished piece.':'\n\nPlease confirm my order and the delivery charge.');
   const via=(e.submitter&&e.submitter.value)||'mail';
   const url=via==='wa'?'https://wa.me/'+C.PHONE+'?text='+encodeURIComponent(text):'mailto:'+C.EMAIL+'?subject='+encodeURIComponent((TEST?'TEST ':'')+'Vedzo order '+ref)+'&body='+encodeURIComponent(text);
   const first=esc(d.name.split(' ')[0]);
   const next=`<h3 style="margin-top:20px">What happens next</h3>
-   <p>Within one working day we check stock and confirm your order${FEE?' and the total of <b>'+rs(total+del)+'</b>':', the delivery charge and the final amount'}. <b>Please pay only after we confirm.</b> ${C.UPI_ID?'You then pay by UPI to <code>'+esc(C.UPI_ID)+'</code> ('+esc(C.UPI_NAME)+'), with your order reference in the payment note.':'With our reply we send you the UPI payment details.'}</p>
-   ${C.ORDER_API?'<p>You can check your order, what to pay and when it ships any time on <a href="#/track">Track my order</a> with your reference and mobile number.</p>':''}
+   <p><b>You don't need to pay anything now.</b></p>
+   <ol style="padding-left:20px;margin:0 0 12px">
+    <li>Within one working day we confirm your order${FEE?' (total <b>'+rs(total+del)+'</b>)':''} and tell you when it will be ready.</li>
+    <li>We make your piece and send you videos while it is being made.</li>
+    <li>Before packing, we send you photos of the finished piece.</li>
+    <li>If you love it, you pay by UPI${C.UPI_ID?' (the QR code appears on Track my order)':''}. If not, tell us, and you owe nothing.</li>
+    <li>We ship it to you with tracking.</li>
+   </ol>
+   ${C.ORDER_API?'<p>See your order, the photos of your piece, and when it ships any time on <a href="#/track">Track my order</a> with your reference and mobile number.</p>':''}
    <p style="font-size:14px;color:var(--mute)">We will never ask for your UPI PIN, OTP or card details, and never send a UPI collect request.</p>
    <p><a href="#/" data-new>Back to the shop</a></p></div>`;
   const viaLink=()=>`<div class="done"><h3>Thank you, ${first}! Your order is ready to send.</h3>
@@ -565,16 +586,19 @@ function renderTrack(){
   const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Looking it up...';
   api({action:'track',ref,phone:ph}).then(r=>{
    if(!r.ok){$('tr-err').textContent=r.error==='busy'?'Too many tries. Please wait ten minutes and try again.':'We could not find that order. Check the reference and the mobile number, or email '+C.EMAIL+'.';return}
-   const steps=['New','Confirmed','Packed','Shipped','Delivered'],at=steps.indexOf(r.status);
-   const label={New:'We have your order and are checking stock.',Confirmed:'Confirmed. We pack it once your payment reaches us.',Packed:'Packed and ready to ship.',Shipped:'On its way.',Delivered:'Delivered. We hope you love it!',Cancelled:'This order was cancelled.',Returned:'This order was returned.','Problem reported':'We have your problem report and will reply within one working day.','Replacement sent':'A replacement is on its way.'}[r.status]||r.status;
-   const owe=r.payment==='Awaiting payment'&&r.status==='Confirmed'&&r.total>0;
+   const flow=['New','Confirmed','Ready for approval','Packed','Shipped','Delivered'],names=['Ordered','Being made','Your approval','Packed','Shipped','Delivered'],at=flow.indexOf(r.status),steps=names;
+   const photos=/^https?:\/\//.test(r.photos||'')?r.photos:'';
+   const label={New:'We have your order and will confirm it within one working day. Nothing to pay now.',Confirmed:'Confirmed. Your piece is being made. We will send you videos and photos.','Ready for approval':'Your piece is ready! Take a look, and pay only if you love it.',Packed:'Packed and ready to ship.',Shipped:'On its way.',Delivered:'Delivered. We hope you love it!',Cancelled:'This order was cancelled.',Returned:'This order was returned.','Problem reported':'We have your problem report and will reply within one working day.','Replacement sent':'A replacement is on its way.'}[r.status]||r.status;
+   const owe=r.payment==='Awaiting payment'&&r.status==='Ready for approval'&&r.total>0;
    $('tr-out').innerHTML=`<div class="box" style="margin-top:16px;display:grid;gap:10px">
     <p style="margin:0">Order <code>${esc(r.ref)}</code>, placed ${esc(r.date)}</p>
     <h3 style="margin:0">${esc(label)}</h3>
     ${at>=0?`<ol class="steps">${steps.map((s,i)=>`<li class="${i<=at?'on':''}">${s}</li>`).join('')}</ol>`:''}
     <ul style="margin:0;padding-left:18px">${(r.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
     <div class="sum"><span>Items</span><span>${rs(r.itemsTotal)}</span></div><div class="sum"><span>Delivery</span><span>${r.delivery?rs(r.delivery):'Free'}</span></div><div class="sum"><b>Total</b><b>${rs(r.total)}</b></div>
-    <p style="margin:0">Payment: <b>${esc(r.payment==='Paid'?rs(r.total)+' received'+(['Problem reported','Replacement sent','Returned'].includes(r.status)?'':', thank you'):r.payment==='Refund started'?'Refund in progress':r.payment==='Refunded'?'Refunded':r.payment==='Customer says paid'?'We are checking your payment'+(r.utr?' (UPI ref '+r.utr.replace(/\D/g,'')+')':'')+'. This usually takes a few hours.':r.payment==='Awaiting payment'?(r.status==='New'?'Not yet. Please wait for our confirmation':'Waiting for your payment'):r.payment)}</b></p>
+    ${photos?`<p style="margin:0"><a class="btn gold" href="${esc(photos)}" target="_blank" rel="noopener">See photos and videos of your piece</a></p>`:(['Confirmed','Ready for approval'].includes(r.status)?'<p style="margin:0;font-size:14px;color:var(--mute)">We send the videos and photos of your piece by '+(C.PHONE?'WhatsApp or ':'')+'email or message. They will also appear here.</p>':'')}
+    <p style="margin:0">Payment: <b>${esc(r.payment==='Paid'?rs(r.total)+' received'+(['Problem reported','Replacement sent','Returned'].includes(r.status)?'':', thank you'):r.payment==='Refund started'?'Refund in progress':r.payment==='Refunded'?'Refunded':r.payment==='Customer says paid'?'We are checking your payment'+(r.utr?' (UPI ref '+r.utr.replace(/\D/g,'')+')':'')+'. This usually takes a few hours.':r.payment==='Awaiting payment'?(owe?'Waiting for your approval and payment':['New','Confirmed'].includes(r.status)?'Nothing to pay yet. You pay after you see your finished piece':'Not due'):r.payment)}</b></p>
+    ${owe?`<p style="margin:0"><b>Happy with your piece?</b> Pay below and we ship it. <b>Not happy?</b> <a href="mailto:${esc(C.EMAIL)}?subject=${encodeURIComponent('Change or cancel order '+r.ref)}">Tell us</a> what to change, or cancel at no cost.</p>`:''}
     ${owe&&C.UPI_ID?`<div class="upi">${(q=>q?`<div style="text-align:center"><img src="${q}" alt="UPI QR code to pay ${rs(r.total)} to ${esc(C.UPI_NAME)}" style="width:200px;height:200px"><br><a class="btn ghost" download="Vedzo-pay-${esc(r.ref)}.png" href="${q}" style="margin-top:8px;padding:6px 14px;min-height:0;font-size:14px">Save QR to phone</a></div>`:'')(qrPng(upiPay(r.total,r.ref)))}<div><p style="margin:0 0 6px"><b>Scan this QR</b> with any UPI app. The amount and order reference fill in by themselves. On this phone? Tap <b>Save QR to phone</b>, then in Google Pay or PhonePe tap <b>Scan QR</b> and pick the saved photo from your gallery.</p><div>Pay exactly <b>${rs(r.total)}</b> to UPI ID <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)} · note: Vedzo ${esc(r.ref)}</div>${C.UPI_LINK?`<p><a class="btn" href="${esc(upiPay(r.total,r.ref))}">Pay ${rs(r.total)} with my UPI app</a></p>`:`<p style="margin:10px 0 0;font-size:14px">Or pay by UPI ID:</p><ol style="margin:4px 0;padding-left:18px;font-size:14px"><li>Open Google Pay, PhonePe, Paytm or your bank's UPI app and choose <b>Pay to UPI ID</b>.</li><li>Paste <code>${esc(C.UPI_ID)}</code> <button type="button" class="btn ghost" data-copy="${esc(C.UPI_ID)}" style="padding:4px 12px;min-height:0;font-size:14px">Copy UPI ID</button></li><li>Pay <b>${rs(r.total)}</b> and write <b>${esc(r.ref)}</b> in the note.</li></ol>`}<p style="font-size:13px;color:var(--mute);margin:0">Check that the name shown in your UPI app is ${esc(C.UPI_NAME)} before you pay.</p></div></div>`:''}
     ${['Delivered','Shipped','Replacement sent'].includes(r.status)?`<details id="iss-box" style="border-top:1px solid var(--line);padding-top:12px"><summary style="cursor:pointer;font-weight:700">Problem with this order? Report it</summary>
      <form id="iss" class="co" style="margin-top:10px" novalidate>
@@ -584,7 +608,7 @@ function renderTrack(){
       <p id="iss-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p>
       <button class="btn full" type="submit">Send problem report</button>
      </form></details>`:''}
-    ${owe&&C.UPI_ID?`<form id="paid" class="co" style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px" novalidate><b>Paid? Tell us so we can pack your order</b><label>UPI reference number (12 digits, shown in your UPI app after paying)<input name="utr" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="e.g. 290500512589"></label><p id="paid-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p><button class="btn full" type="submit">I've paid</button></form>`:''}
+    ${owe&&C.UPI_ID?`<form id="paid" class="co" style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px" novalidate><b>Paid? Tell us so we can ship your order</b><label>UPI reference number (12 digits, shown in your UPI app after paying)<input name="utr" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="e.g. 290500512589"></label><p id="paid-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p><button class="btn full" type="submit">I've paid</button></form>`:''}
     ${r.courier||r.tracking?`<p style="margin:0">Courier: ${esc(r.courier)} ${r.tracking?`<a class="btn ghost" href="${esc(r.tracking)}" target="_blank" rel="noopener">Track parcel</a>`:''}</p>`:''}
     ${r.refund?`<p style="margin:0">Refund: <b>${rs(r.refund)}</b>${r.refundRef?' · '+esc(r.refundRef):' · in progress'}</p>`:''}
     <p style="margin:0;font-size:14px;color:var(--mute)">Questions? Email <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a>. Complaints: <a href="#/help/grievance">Grievance Officer</a>.</p></div>`;

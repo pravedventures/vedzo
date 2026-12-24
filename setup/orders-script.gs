@@ -3,6 +3,9 @@
  * Paste into the Orders sheet: Extensions > Apps Script. Deploy > New deployment >
  * Web app, Execute as: Me, Who has access: Anyone. Send the web app URL to Claude.
  *
+ * Column V (22nd) "Photos / videos link": paste a Google Drive or Photos link to the finished piece;
+ * the customer sees it on Track my order when the order is "Ready for approval".
+ *
  * Privacy: "Track my order" needs the order ref AND the mobile number, and never
  * returns the address or the customer's name.
  */
@@ -115,7 +118,8 @@ function track_(p) {
         itemsTotal: Number(r[8]) || 0, delivery: Number(r[9]) || 0, total: Number(r[10]) || 0,
         payment: String(r[11] || ''), status: String(r[14] || ''), utr: String(r[12] || ''),
         courier: String(r[15] || ''), tracking: /^https?:\/\//.test(String(r[16])) ? String(r[16]) : '',
-        refund: Number(r[17]) || 0, refundRef: String(r[18] || '')
+        refund: Number(r[17]) || 0, refundRef: String(r[18] || ''),
+        photos: /^https?:\/\//.test(String(r[21] || '')) ? String(r[21]) : ''
       };
     }
   }
