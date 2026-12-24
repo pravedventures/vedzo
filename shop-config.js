@@ -94,6 +94,7 @@ window.VEDZO = {
       img: 'img/products/golden-buddha.jpg',
       images: ['img/products/golden-buddha.jpg', 'img/products/golden-buddha-shelf.jpg'],
       captions: ['', 'Bronze version at home. This item is gold.'],
+      note: { title: "From our founder's bookshelf", text: 'The Buddha I keep near my books brings real positive energy. It feels like it is blessing us, just like its name.' },
       art: 'statue', bg: '#FBEBD3',
       desc: 'A seated Buddha with one hand raised in blessing, in a glossy gold finish. Sized for a shelf, desk or pooja room, and easy to gift. Expect a few small marks in the gold paint at the base and in the folds of the robe. The second photo shows the same design in a bronze finish; the piece you order here is gold.',
       details: ['Handmade in resin', 'Glossy gold finish', '25 cm tall, 20 cm wide', 'Weighs about 1 kg'],

@@ -179,6 +179,9 @@ code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:15px}
 .gal-track::-webkit-scrollbar{display:none}
 .gal-track .pic{flex:0 0 100%;scroll-snap-align:center;border:0;border-radius:0}
 .gal .cap{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 150px);border-radius:12px;padding:6px 12px;background:rgba(255,255,255,.92);color:var(--teal);font-size:13px;font-weight:600;line-height:1.35}
+.fnote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--pur);background:var(--pur-l);border-radius:0 14px 14px 0}
+.fnote figcaption{font-weight:700;font-size:14px;color:var(--teal)}
+.fnote blockquote{margin:6px 0 0}
 .can-zoom{position:relative;cursor:zoom-in}
 .z-open{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:8px 14px;background:var(--teal);color:#fff;font:700 13px/1.2 inherit;font-family:inherit;cursor:zoom-in}
 .zoom{position:fixed;inset:0;z-index:100;background:#F7F4EE;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -481,6 +484,7 @@ function renderProduct(id){
   ${sizeText(p)?`<p class="size"><b>Size:</b> ${sizeText(p)}</p>`:''}
   <p>${esc(p.desc)}</p>
   ${p.details&&p.details.length?`<ul>${p.details.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
+  ${p.note?`<figure class="fnote"><figcaption>${esc(p.note.title)}</figcaption><blockquote>“${esc(p.note.text)}”</blockquote></figure>`:''}
   <div class="buy">${buy}</div>
   <p class="paynote">${usesRzp(p)?'Secure checkout by Razorpay: UPI, cards, net banking and wallets.':'<b>Nothing to pay now.</b> We make your piece and send you photos and videos. You pay by UPI only after you approve it.'} ${FEE?'Delivery is '+rs(FEE)+' per order.':esc(C.DELIVERY_NOTE)}</p>
  </div></div>`;
