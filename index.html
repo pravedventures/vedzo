@@ -19,17 +19,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+p,li,small{text-wrap:pretty}
+.view:not([data-view=home])>section:first-child{padding-top:clamp(28px,3vw,44px)!important}
+code{white-space:nowrap}
+/* text sizes: one scale for the whole site, larger on a computer */
+:root{--t1:12px;--t2:16px;--t3:17px;--t4:17px;--t5:18px;--t6:19px;--t7:20px;--t8:21px}@media(min-width:900px){:root{--t1:13px;--t2:17px;--t3:18px;--t4:19px;--t5:20px;--t6:21px;--t7:22px;--t8:24px}}
 :root{color-scheme:light;--pur:#7B5EA7;--pur-d:#5E4585;--pur-l:#E9DFF3;--teal:#0F3D47;--teal2:#164a55;--gold:#E0A458;--cream:#F4EBDD;--card:#FBF6EC;--photo:#F7F4ED;--ink:#0F3D47;--mute:#4c6268;--line:#DCCBAE;--ok:#1f8f4e;--head:Fredoka,Nunito,system-ui,sans-serif;--body:Nunito,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:var(--t5)/1.6 var(--body);overflow-x:clip}
 a{color:inherit}
 img{max-width:100%}
-.w{max-width:1200px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.w{max-width:1296px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--card);padding:8px 12px;border-radius:8px}
 
 /* PraVed family strip */
-.fam-bar{background:#0a2f37;color:var(--cream);font-size:14px}
+.fam-bar{background:#0a2f37;color:var(--cream);font-size:var(--t2)}
 .fam-bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
 .fam-bar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:4px 0}
 .fam-bar a:hover{color:var(--gold)}
@@ -39,22 +44,22 @@ header{background:var(--teal);color:var(--cream);position:sticky;top:0;z-index:5
 header .w{display:flex;align-items:center;gap:8px 20px;min-height:80px}
 .logo{display:flex;align-items:center;gap:12px;flex:none;text-decoration:none}
 .logo img{height:62px;width:62px;display:block}
-.wm{display:flex;flex-direction:column;line-height:1}.wm b{font:600 28px/1 var(--head)}.wm small{font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--gold);margin-top:5px}
+.wm{display:flex;flex-direction:column;line-height:1}.wm b{font:600 28px/1 var(--head)}.wm small{font-size:var(--t1);font-weight:700;letter-spacing:2.5px;color:var(--gold);margin-top:5px}
 nav{display:flex;gap:4px;margin-left:auto}
 nav a{text-decoration:none;font-weight:700;padding:9px 14px;border-radius:999px;white-space:nowrap}
 nav a:hover{background:var(--teal2)}
 nav a[aria-current]{background:var(--teal2);box-shadow:inset 0 -3px 0 var(--gold)}
 .bag-btn{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:999px;background:var(--pur);color:#fff;text-decoration:none;font-weight:700}
-.bag-btn i{font-style:normal;background:var(--gold);color:var(--teal);min-width:24px;height:24px;border-radius:12px;font-size:14px;display:grid;place-items:center;padding:0 6px}
+.bag-btn i{font-style:normal;background:var(--gold);color:var(--teal);min-width:24px;height:24px;border-radius:12px;font-size:var(--t2);display:grid;place-items:center;padding:0 6px}
 
-.preview{background:#FBEBD3;border-bottom:1px solid #f0d9b0;font-size:14px;text-align:center;padding:8px 16px}
+.preview{background:#FBEBD3;border-bottom:1px solid #f0d9b0;font-size:var(--t2);text-align:center;padding:8px 16px}
 
 .view{display:none}.view.on{display:block}
 section{padding:clamp(48px,7vw,84px) 0;scroll-margin-top:80px}
 h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;margin:0 0 10px}
 h2{font-size:clamp(30px,4vw,46px)}
-.sub{color:var(--mute);margin:0 0 28px;font-size:clamp(17px,1.6vw,19px);max-width:62ch;text-wrap:pretty}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:700 17px var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;background:var(--pur);color:#fff}
+.sub{color:var(--mute);margin:0 0 28px;font-size:clamp(19px,1.7vw,22px);max-width:62ch;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:700 var(--t5) var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;background:var(--pur);color:#fff}
 .btn:hover{background:var(--pur-d)}
 .btn.gold{background:var(--gold);color:var(--teal)}.btn.gold:hover{background:#ebb671}
 .btn.ghost{background:none;border-color:currentColor;color:inherit}
@@ -65,16 +70,16 @@ h2{font-size:clamp(30px,4vw,46px)}
 .hero{background:var(--pur);color:#fff;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,3vw,56px);align-items:end;padding-top:clamp(32px,5vw,64px)}
 .hero .txt{align-self:center;padding-bottom:clamp(32px,5vw,64px)}
-.promise{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;max-width:40ch;margin:-8px 0 26px;padding:14px 18px;border-radius:20px;background:var(--cream);border:2px solid var(--gold);color:var(--ink);font-size:16px;line-height:1.4;box-shadow:0 10px 26px rgba(15,61,71,.28)}
+.promise{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;max-width:40ch;margin:-8px 0 26px;padding:14px 18px;border-radius:20px;background:var(--cream);border:2px solid var(--gold);color:var(--ink);font-size:var(--t4);line-height:1.4;box-shadow:0 10px 26px rgba(15,61,71,.28)}
 .promise svg{width:32px;height:32px;fill:var(--gold);stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;grid-row:1/3}
-.promise b{font:600 19px/1.25 var(--head);color:var(--teal)}
-.nopay{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#E2F1E7;border:1px solid #bfe0cc;color:var(--teal);font-size:15px;line-height:1.4}
+.promise b{font:600 var(--t7)/1.25 var(--head);color:var(--teal)}
+.nopay{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#E2F1E7;border:1px solid #bfe0cc;color:var(--teal);font-size:var(--t3);line-height:1.4}
 .nopay svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:#2e7d4f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;margin:0 0 18px;border-radius:999px;background:var(--cream);color:var(--teal);font-size:14px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;margin:0 0 18px;border-radius:999px;background:var(--cream);color:var(--teal);font-size:var(--t2);font-weight:700}
 .pill[hidden]{display:none}
 .pill::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
 .hero h1{font-size:clamp(38px,4.7vw,60px);line-height:1.02;margin-bottom:18px}
-.hero .txt>p:not(.pill){font-size:clamp(18px,1.8vw,21px);max-width:36ch;margin:0 0 28px;color:var(--cream)}
+.hero .txt>p:not(.pill){font-size:clamp(20px,1.9vw,24px);max-width:36ch;margin:0 0 28px;color:var(--cream)}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px}
 /* three real products in temple-style arches, standing on one line */
 .shelf{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:clamp(8px,1.4vw,18px);align-items:end;min-height:clamp(150px,26vw,340px)}
@@ -84,12 +89,12 @@ h2{font-size:clamp(30px,4vw,46px)}
 
 .trust{background:var(--teal);color:var(--cream)}
 .trust ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;list-style:none;margin:0 auto;padding-top:26px;padding-bottom:26px}
-.trust li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:center;line-height:1.35;font-size:15px;color:#d6e1de}
-.trust b{display:block;font:600 18px/1.2 var(--head);color:var(--cream)}
+.trust li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:center;line-height:1.35;font-size:var(--t3);color:#d6e1de}
+.trust b{display:block;font:600 var(--t6)/1.2 var(--head);color:var(--cream)}
 .trust svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--pur);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.cats[hidden]{display:none}
-.cats button{font:700 16px var(--body);min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.cats button{font:700 var(--t4) var(--body);min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .cats button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--cream)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 .p{background:var(--card);border-radius:28px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s}
@@ -99,15 +104,15 @@ h2{font-size:clamp(30px,4vw,46px)}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .pic svg{width:52%;height:52%}
 .p .tx{padding:16px 18px 0;display:flex;flex-direction:column;gap:2px;flex:1}
-.tag{font-size:14px;color:var(--pur-d);font-weight:700}
-.nm{font:600 20px/1.2 var(--head)}
+.tag{font-size:var(--t2);color:var(--pur-d);font-weight:700}
+.nm{font:600 var(--t8)/1.2 var(--head)}
 .price{font:700 24px/1.2 var(--body);white-space:nowrap}
-.price s{font:400 16px var(--body);color:var(--mute);margin-left:8px}
+.price s{font:400 var(--t4) var(--body);color:var(--mute);margin-left:8px}
 .p .row{display:grid;gap:10px;padding:10px 18px 18px}
-.add{min-height:48px;border-radius:999px;border:0;background:var(--pur);color:#fff;font:700 16px var(--body);padding:0 16px;cursor:pointer}
+.add{min-height:48px;border-radius:999px;border:0;background:var(--pur);color:#fff;font:700 var(--t4) var(--body);padding:0 16px;cursor:pointer}
 .add:hover{background:var(--pur-d)}
-.offer{justify-self:start;padding:3px 12px;border-radius:999px;background:#F3DDB9;font-size:13px;font-weight:700}
-.sample{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--teal);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;pointer-events:none}
+.offer{justify-self:start;padding:3px 12px;border-radius:999px;background:#F3DDB9;font-size:var(--t2);font-weight:700}
+.sample{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--teal);font-size:var(--t2);font-weight:700;padding:4px 12px;border-radius:999px;pointer-events:none}
 .empty{color:var(--mute)}
 @media(min-width:901px){.shelf a{aspect-ratio:3/4.5}
  /* fill the hero's height: arches grow to the top, with name and price in the empty dome */
@@ -117,8 +122,8 @@ h2{font-size:clamp(30px,4vw,46px)}
  .hero .shelf img{transform:scale(1.5);transform-origin:50% 100%}
  .hero .shelf a{justify-content:flex-start;gap:0}
  .hero .shelf a .tag{flex:1}
- .hero .shelf .tag{display:block;text-align:center;padding:34% 10px 0;font:600 clamp(15px,1.4vw,19px)/1.2 var(--head);color:var(--teal)}
- .shelf .tag i{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--gold);color:var(--teal);font:800 clamp(14px,1.2vw,17px)/1.4 var(--body);font-style:normal}}
+ .hero .shelf .tag{display:block;text-align:center;padding:34% 10px 0;font:600 clamp(16px,1.6vw,21px)/1.2 var(--head);color:var(--teal)}
+ .shelf .tag i{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--gold);color:var(--teal);font:800 clamp(16px,1.4vw,20px)/1.4 var(--body);font-style:normal}}
 .shelf .tag{display:none}
 @media(prefers-reduced-motion:reduce){.p{transition:none}.p:hover{transform:none}}
 
@@ -138,7 +143,7 @@ h2{font-size:clamp(30px,4vw,46px)}
 .family p{margin:0;color:var(--mute)}
 
 /* product page */
-.crumb{font-size:14px;color:var(--mute);margin-bottom:18px}.crumb a{color:var(--pur)}
+.crumb{font-size:var(--t2);color:var(--mute);margin-bottom:18px}.crumb a{color:var(--pur)}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .pd .pic{border-radius:24px;border:1px solid var(--line)}
 .pd h1{font-size:clamp(28px,4vw,40px);margin:6px 0 10px}
@@ -146,53 +151,53 @@ h2{font-size:clamp(30px,4vw,46px)}
 .pd ul{padding-left:20px;margin:16px 0}
 .qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--card);margin:6px 0 18px}
 .buy .qty{justify-self:start;margin-bottom:6px}
-.qty button{width:46px;height:46px;border:0;background:none;font:700 22px var(--body);color:var(--ink);cursor:pointer;border-radius:999px}
-.qty output{min-width:36px;text-align:center;font-weight:700;font-size:18px}
+.qty button{width:46px;height:46px;border:0;background:none;font:700 var(--t8) var(--body);color:var(--ink);cursor:pointer;border-radius:999px}
+.qty output{min-width:36px;text-align:center;font-weight:700;font-size:var(--t6)}
 .buy{display:grid;gap:12px;max-width:420px}
-.paynote{font-size:14px;color:var(--mute);margin-top:14px;max-width:46ch}
+.paynote{font-size:var(--t2);color:var(--mute);margin-top:14px;max-width:46ch}
 .rzp form{margin:0}
 
 /* bag */
 .bag{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
 .line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
 .line .pic{border-radius:12px;width:72px}
-.line .qty{margin:6px 0 0}.line .qty button{width:38px;height:38px;font-size:18px}
-.rm{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;min-height:44px}
+.line .qty{margin:6px 0 0}.line .qty button{width:38px;height:38px;font-size:var(--t6)}
+.rm{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:var(--t2);min-height:44px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:6px 0 4px}
+.sum{display:flex;justify-content:space-between;font-size:var(--t6);font-weight:700;margin:6px 0 4px}
 form.co{display:grid;gap:12px;margin-top:16px}
-form.co label{display:grid;gap:4px;font-size:14px;font-weight:500}
-form.co input,form.co textarea{font:16px var(--body);padding:12px 14px;border:1.5px solid #cfc6b4;border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+form.co label{display:grid;gap:4px;font-size:var(--t2);font-weight:500}
+form.co input,form.co textarea{font:var(--t4) var(--body);padding:12px 14px;border:1.5px solid #cfc6b4;border-radius:12px;background:var(--card);color:var(--ink);width:100%}
 form.co textarea{min-height:84px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .done{background:#E2F1E7;border:1px solid #bfe0cc;border-radius:20px;padding:22px;margin-top:18px}
-.done h3{font-size:22px}
-.steps{display:flex;gap:4px;list-style:none;padding:0;margin:0;font-size:12px}.steps li{flex:1;text-align:center;padding:6px 2px;border-radius:8px;background:var(--cream);color:var(--mute)}.steps li.on{background:var(--pur);color:#fff}
+.done h3{font-size:var(--t8)}
+.steps{display:flex;gap:4px;list-style:none;padding:0;margin:0;font-size:var(--t2)}.steps li{flex:1;text-align:center;padding:6px 2px;border-radius:8px;background:var(--cream);color:var(--mute)}.steps li.on{background:var(--pur);color:#fff}
 .upi{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .upi img{width:160px;height:160px;object-fit:contain;background:var(--card);border-radius:12px;border:1px solid var(--line)}
-code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:15px}
+code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:var(--t3)}
 
 .pic.photo{background:var(--photo)}
-.sz{font-size:15px;color:var(--mute)}
+.sz{font-size:var(--t3);color:var(--mute)}
 .size{margin:0 0 10px;color:var(--ink)}
 .gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:24px;border:1px solid var(--line);scrollbar-width:none}
 .gal-track::-webkit-scrollbar{display:none}
 .gal-track .pic{flex:0 0 100%;scroll-snap-align:center;border:0;border-radius:0}
-.gal .cap{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 150px);border-radius:12px;padding:6px 12px;background:rgba(255,255,255,.92);color:var(--teal);font-size:13px;font-weight:600;line-height:1.35}
+.gal .cap{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 150px);border-radius:12px;padding:6px 12px;background:rgba(255,255,255,.92);color:var(--teal);font-size:var(--t2);font-weight:600;line-height:1.35}
 .fnote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--pur);background:var(--pur-l);border-radius:0 14px 14px 0}
-.fnote figcaption{font-weight:700;font-size:14px;color:var(--teal)}
+.fnote figcaption{font-weight:700;font-size:var(--t2);color:var(--teal)}
 .fnote blockquote{margin:6px 0 0}
 .can-zoom{position:relative;cursor:zoom-in}
-.z-open{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:8px 14px;background:var(--teal);color:#fff;font:700 13px/1.2 inherit;font-family:inherit;cursor:zoom-in}
+.z-open{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:8px 14px;background:var(--teal);color:#fff;font:700 var(--t2)/1.2 inherit;font-family:inherit;cursor:zoom-in}
 .zoom{position:fixed;inset:0;z-index:100;background:#F7F4EE;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .zoom[hidden],.zoom [hidden]{display:none}
 .zoom>img{grid-area:1/1;max-width:100vw;max-height:100vh;max-height:100dvh;cursor:grab;will-change:transform;-webkit-user-drag:none}
-.zoom button{border:0;border-radius:50%;width:48px;height:48px;background:var(--teal);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.zoom button{border:0;border-radius:50%;width:48px;height:48px;background:var(--teal);color:#fff;font-size:var(--t8);line-height:1;cursor:pointer}
 .zoom button:disabled{opacity:.35;cursor:default}
 .z-x{position:absolute;top:14px;right:14px}
 .z-p,.z-n{position:absolute;top:calc(50% - 24px)}.z-p{left:10px}.z-n{right:10px}
-.z-bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;padding:6px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--teal);font-size:14px;box-shadow:0 4px 16px rgba(15,61,71,.18)}
-.offer-note{display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:12px;background:#FBEBD3;font-size:15px}
+.z-bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;padding:6px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--teal);font-size:var(--t2);box-shadow:0 4px 16px rgba(15,61,71,.18)}
+.offer-note{display:inline-block;margin:0 0 14px;padding:8px 14px;border-radius:12px;background:#FBEBD3;font-size:var(--t3)}
 .thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .thumbs button{width:64px;height:64px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);cursor:pointer}
 .thumbs button[aria-current]{border-color:var(--pur)}
@@ -202,7 +207,7 @@ code{background:var(--pur-l);padding:2px 8px;border-radius:6px;font-size:15px}
 .help{max-width:780px}
 .help h2{font-size:26px;margin-top:34px}
 .help .toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
-.help .toc a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+.help .toc a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:var(--t2)}
 
 .ground{background:var(--cream);padding-top:8px}
 .ground img{width:100%;height:auto}
@@ -214,15 +219,15 @@ footer .wm b{color:var(--cream)}
 .fn{display:flex;flex-wrap:wrap;gap:4px 22px}.fn a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .sc{display:flex;flex-wrap:wrap;gap:10px}.sc a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:99px;background:#1B505C;color:var(--cream);font-weight:700}.sc a:hover{background:var(--gold);color:var(--teal)}
 .sc svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;border-top:1px solid #245c68;margin-top:22px;padding-top:14px;font-size:14px}
-.fh{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:12px;font-size:15px}.fh b{color:var(--cream)}.fh ul{display:flex;flex-wrap:wrap;gap:0 22px}.fh a{display:inline-flex;align-items:center;min-height:44px}
+.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;border-top:1px solid #245c68;margin-top:22px;padding-top:14px;font-size:var(--t2)}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:12px;font-size:var(--t3)}.fh b{color:var(--cream)}.fh ul{display:flex;flex-wrap:wrap;gap:0 22px}.fh a{display:inline-flex;align-items:center;min-height:44px}
 .fl{margin-top:10px}
 
 @media(max-width:900px){
  header .w{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;min-height:0}
  .bag-btn{margin-left:auto}
  nav{order:3;flex-basis:100%;margin:0;justify-content:space-between;gap:2px}
- nav a{padding:8px 10px;font-size:15px}
+ nav a{padding:8px 10px;font-size:var(--t3)}
  .hero .w,.pd,.bag{grid-template-columns:minmax(0,1fr)}
  .hero .txt{padding-bottom:0}
  .trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -230,17 +235,17 @@ footer .wm b{color:var(--cream)}
  .family .w,.bulk .w{grid-template-columns:minmax(0,1fr);justify-items:start}
 }
 @media(max-width:560px){
- body{font-size:16px}
- .fam-bar .w>span{display:none}.fam-bar{font-size:13px}.fam-bar a{gap:8px;white-space:nowrap}
+ body{font-size:var(--t4)}
+ .fam-bar .w>span{display:none}.fam-bar{font-size:clamp(14px,3.75vw,16px)}.fam-bar a{gap:8px;white-space:nowrap}
  .logo img{height:52px;width:52px}
- nav a{padding:7px 8px;font-size:14px}
+ nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:var(--t2)}
  .hero .row .btn{flex:1 1 auto;padding:0 20px}
  .how-steps{grid-template-columns:minmax(0,1fr)}
  .how-steps li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px}.how-steps em{grid-row:1/3}.how-steps b{margin:0 0 4px}
  .trust ul{gap:18px 12px}.trust li{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
  .p{border-radius:22px}.p .tx{padding:12px 14px 0}.p .row{padding:8px 14px 14px;gap:10px}
- .nm{font-size:17px}.price{font-size:20px}.price s{font-size:14px;margin-left:6px}.p .tag{font-size:13px}
- .offer{font-size:12px;padding:3px 10px}
+ .nm{font-size:var(--t5)}.price{font-size:var(--t8)}.price s{font-size:var(--t2);margin-left:6px}.p .tag{font-size:var(--t2)}
+ .offer{font-size:clamp(13.5px,3.6vw,16px);padding:3px 9px;white-space:nowrap}
  .two{grid-template-columns:1fr}
 }
 </style>
@@ -303,7 +308,7 @@ footer .wm b{color:var(--cream)}
 
  <section class="bulk"><div class="w">
   <div><h2>Bulk and corporate orders welcome</h2><p class="sub" style="margin:0">Return gift packs of 10, 25 or 50, festive hampers for Onam, Diwali, Christmas and New Year, and office gifting with your logo or names.</p></div>
-  <div><a class="btn" href="mailto:info@praved.co.in?subject=Vedzo%20bulk%20order&amp;body=Hello%20Vedzo%2C%0A%0AWhat%20I%20need%3A%0AHow%20many%3A%0ANeeded%20by%3A%0ADelivery%20city%3A%0A%0AName%3A%0APhone%3A">Ask for a quote</a><p style="margin:8px 0 0;font-size:14px">or write to info@praved.co.in</p></div>
+  <div><a class="btn" href="mailto:info@praved.co.in?subject=Vedzo%20bulk%20order&amp;body=Hello%20Vedzo%2C%0A%0AWhat%20I%20need%3A%0AHow%20many%3A%0ANeeded%20by%3A%0ADelivery%20city%3A%0A%0AName%3A%0APhone%3A">Ask for a quote</a><p style="margin:8px 0 0;font-size:var(--t2)">or write to info@praved.co.in</p></div>
  </div></section>
 
  <section class="family"><div class="w">
@@ -331,7 +336,7 @@ footer .wm b{color:var(--cream)}
  <form class="co box" id="tr" novalidate>
   <label>Order reference<input name="ref" autocomplete="off" autocapitalize="characters" placeholder="VZ-261220-AB12" required></label>
   <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-  <p id="tr-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p>
+  <p id="tr-err" role="alert" style="color:#b3261e;margin:0;font-size:var(--t2)"></p>
   <button class="btn full" type="submit">Show my order</button>
  </form>
  <div id="tr-out" aria-live="polite"></div>
@@ -521,9 +526,9 @@ function renderBag(){
  <div class="box">
   <div class="sum"><span>Items total</span><span>${rs(total)}</span></div>
   ${FEE?`<div class="sum"><span>Delivery</span><span>${del?rs(del):'Free'}</span></div>
-  ${FREE&&!del?'':FREE?`<p style="margin:0;color:var(--mute);font-size:14px">Free delivery on orders of ${rs(FREE)} or more.</p>`:''}
-  <div class="sum" style="font-size:20px"><b>Total</b><b>${rs(total+del)}</b></div>`:''}
-  <p style="margin:0;color:var(--mute);font-size:14px">${FEE?'For a remote pincode we tell you first if delivery costs more.':esc(C.DELIVERY_NOTE)}</p>
+  ${FREE&&!del?'':FREE?`<p style="margin:0;color:var(--mute);font-size:var(--t2)">Free delivery on orders of ${rs(FREE)} or more.</p>`:''}
+  <div class="sum" style="font-size:var(--t8)"><b>Total</b><b>${rs(total+del)}</b></div>`:''}
+  <p style="margin:0;color:var(--mute);font-size:var(--t2)">${FEE?'For a remote pincode we tell you first if delivery costs more.':esc(C.DELIVERY_NOTE)}</p>
   ${RZP?'':`<div class="nopay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>You pay nothing now.</b> We make your piece, send you photos and videos, and you pay only if you love it.</span></div>`}
   <form class="co" id="co" novalidate>
    <label>Your name<input name="name" autocomplete="name" required value="${esc(saved.name)}"></label>
@@ -532,9 +537,9 @@ function renderBag(){
    <label>Delivery address<textarea name="addr" autocomplete="street-address" required>${esc(saved.addr)}</textarea></label>
    <div class="two"><label>City<input name="city" autocomplete="address-level2" required value="${esc(saved.city)}"></label><label>Pincode<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required value="${esc(saved.pin)}"></label></div>
    <label>Note (optional)<input name="note" placeholder="Gift message, delivery time..."></label>
-   <p id="co-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p>
+   <p id="co-err" role="alert" style="color:#b3261e;margin:0;font-size:var(--t2)"></p>
    ${C.PHONE?(C.ORDER_API?'<button class="btn full" type="submit" value="mail">Place order</button><button class="btn wa full" type="submit" value="wa">Or send it on WhatsApp</button>':'<button class="btn wa full" type="submit" value="wa">Send order on WhatsApp</button><button class="btn ghost full" type="submit" value="mail">Send order by email</button>'):`<button class="btn full" type="submit" value="mail">${C.ORDER_API?'Place order':'Send order by email'}</button>`}
-   <p style="margin:0;font-size:13px;color:var(--mute)">No payment now. You approve your piece before you pay. See our <a href="#/help/delivery">delivery</a> and <a href="#/help/returns">returns</a> policies.</p>
+   <p style="margin:0;font-size:var(--t2);color:var(--mute)">No payment now. You approve your piece before you pay. See our <a href="#/help/delivery">delivery</a> and <a href="#/help/returns">returns</a> policies.</p>
   </form>
  </div></div>`;
  $('bag').querySelectorAll('[data-bq]').forEach(b=>b.onclick=()=>{bag[b.dataset.id]=Math.min(20,bag[b.dataset.id]+Number(b.dataset.bq));save();renderBag()});
@@ -564,12 +569,12 @@ function renderBag(){
     <li>We ship it to you with tracking.</li>
    </ol>
    ${C.ORDER_API?'<p>See your order, the photos of your piece, and when it ships any time on <a href="#/track">Track my order</a> with your reference and mobile number.</p>':''}
-   <p style="font-size:14px;color:var(--mute)">We will never ask for your UPI PIN, OTP or card details, and never send a UPI collect request.</p>
+   <p style="font-size:var(--t2);color:var(--mute)">We will never ask for your UPI PIN, OTP or card details, and never send a UPI collect request.</p>
    <p><a href="#/" data-new>Back to the shop</a></p></div>`;
   const viaLink=()=>`<div class="done"><h3>Thank you, ${first}! Your order is ready to send.</h3>
    <p>Your ${via==='wa'?'WhatsApp':'email app'} should have opened with the order filled in. Please press <b>Send</b> there. Your order reference is <code>${ref}</code>.</p>
    <p><a class="btn ${via==='wa'?'wa':''}" href="${esc(url)}">${via==='wa'?'Open WhatsApp again':'Open email again'}</a></p>
-   <p style="font-size:14px">Email app didn't open? Send the details to <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a> with the reference above.</p>`+next;
+   <p style="font-size:var(--t2)">Email app didn't open? Send the details to <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a> with the reference above.</p>`+next;
   const finish=html=>{localStorage.setItem('vedzo-ref',ref);$('tr').elements.ref.value=ref;$('tr').elements.phone.value=d.phone;lastOrder=html;bag={};save();$('bag').innerHTML=lastOrder};
   if(C.ORDER_API&&via==='mail'){
    const btn=e.submitter||f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Placing your order...';
@@ -614,22 +619,22 @@ function renderTrack(){
     ${at>=0?`<ol class="steps">${steps.map((s,i)=>`<li class="${i<=at?'on':''}">${s}</li>`).join('')}</ol>`:''}
     <ul style="margin:0;padding-left:18px">${(r.items||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
     <div class="sum"><span>Items</span><span>${rs(r.itemsTotal)}</span></div><div class="sum"><span>Delivery</span><span>${r.delivery?rs(r.delivery):'Free'}</span></div><div class="sum"><b>Total</b><b>${rs(r.total)}</b></div>
-    ${photos?`<p style="margin:0"><a class="btn gold" href="${esc(photos)}" target="_blank" rel="noopener">See photos and videos of your piece</a></p>`:(['Confirmed','Ready for approval'].includes(r.status)?'<p style="margin:0;font-size:14px;color:var(--mute)">We send the videos and photos of your piece by '+(C.PHONE?'WhatsApp or ':'')+'email or message. They will also appear here.</p>':'')}
+    ${photos?`<p style="margin:0"><a class="btn gold" href="${esc(photos)}" target="_blank" rel="noopener">See photos and videos of your piece</a></p>`:(['Confirmed','Ready for approval'].includes(r.status)?'<p style="margin:0;font-size:var(--t2);color:var(--mute)">We send the videos and photos of your piece by '+(C.PHONE?'WhatsApp or ':'')+'email or message. They will also appear here.</p>':'')}
     <p style="margin:0">Payment: <b>${esc(r.payment==='Paid'?rs(r.total)+' received'+(['Problem reported','Replacement sent','Returned'].includes(r.status)?'':', thank you'):r.payment==='Refund started'?'Refund in progress':r.payment==='Refunded'?'Refunded':r.payment==='Customer says paid'?'We are checking your payment'+(r.utr?' (UPI ref '+r.utr.replace(/\D/g,'')+')':'')+'. This usually takes a few hours.':r.payment==='Awaiting payment'?(owe?'Waiting for your approval and payment':['New','Confirmed'].includes(r.status)?'Nothing to pay yet. You pay after you see your finished piece':'Not due'):r.payment)}</b></p>
     ${owe?`<p style="margin:0"><b>Happy with your piece?</b> Pay below and we ship it. <b>Not happy?</b> <a href="mailto:${esc(C.EMAIL)}?subject=${encodeURIComponent('Change or cancel order '+r.ref)}">Tell us</a> what to change, or cancel at no cost.</p>`:''}
-    ${owe&&C.UPI_ID?`<div class="upi">${(q=>q?`<div style="text-align:center"><img src="${q}" alt="UPI QR code to pay ${rs(r.total)} to ${esc(C.UPI_NAME)}" style="width:200px;height:200px"><br><a class="btn ghost" download="Vedzo-pay-${esc(r.ref)}.png" href="${q}" style="margin-top:8px;padding:6px 14px;min-height:0;font-size:14px">Save QR to phone</a></div>`:'')(qrPng(upiPay(r.total,r.ref)))}<div><p style="margin:0 0 6px"><b>Scan this QR</b> with any UPI app. The amount and order reference fill in by themselves. On this phone? Tap <b>Save QR to phone</b>, then in Google Pay or PhonePe tap <b>Scan QR</b> and pick the saved photo from your gallery.</p><div>Pay exactly <b>${rs(r.total)}</b> to UPI ID <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:14px">${esc(C.UPI_NAME)} · note: Vedzo ${esc(r.ref)}</div>${C.UPI_LINK?`<p><a class="btn" href="${esc(upiPay(r.total,r.ref))}">Pay ${rs(r.total)} with my UPI app</a></p>`:`<p style="margin:10px 0 0;font-size:14px">Or pay by UPI ID:</p><ol style="margin:4px 0;padding-left:18px;font-size:14px"><li>Open Google Pay, PhonePe, Paytm or your bank's UPI app and choose <b>Pay to UPI ID</b>.</li><li>Paste <code>${esc(C.UPI_ID)}</code> <button type="button" class="btn ghost" data-copy="${esc(C.UPI_ID)}" style="padding:4px 12px;min-height:0;font-size:14px">Copy UPI ID</button></li><li>Pay <b>${rs(r.total)}</b> and write <b>${esc(r.ref)}</b> in the note.</li></ol>`}<p style="font-size:13px;color:var(--mute);margin:0">Check that the name shown in your UPI app is ${esc(C.UPI_NAME)} before you pay.</p></div></div>`:''}
+    ${owe&&C.UPI_ID?`<div class="upi">${(q=>q?`<div style="text-align:center"><img src="${q}" alt="UPI QR code to pay ${rs(r.total)} to ${esc(C.UPI_NAME)}" style="width:200px;height:200px"><br><a class="btn ghost" download="Vedzo-pay-${esc(r.ref)}.png" href="${q}" style="margin-top:8px;padding:6px 14px;min-height:0;font-size:var(--t2)">Save QR to phone</a></div>`:'')(qrPng(upiPay(r.total,r.ref)))}<div><p style="margin:0 0 6px"><b>Scan this QR</b> with any UPI app. The amount and order reference fill in by themselves. On this phone? Tap <b>Save QR to phone</b>, then in Google Pay or PhonePe tap <b>Scan QR</b> and pick the saved photo from your gallery.</p><div>Pay exactly <b>${rs(r.total)}</b> to UPI ID <code>${esc(C.UPI_ID)}</code></div><div style="color:var(--mute);font-size:var(--t2)">${esc(C.UPI_NAME)} · note: Vedzo ${esc(r.ref)}</div>${C.UPI_LINK?`<p><a class="btn" href="${esc(upiPay(r.total,r.ref))}">Pay ${rs(r.total)} with my UPI app</a></p>`:`<p style="margin:10px 0 0;font-size:var(--t2)">Or pay by UPI ID:</p><ol style="margin:4px 0;padding-left:18px;font-size:var(--t2)"><li>Open Google Pay, PhonePe, Paytm or your bank's UPI app and choose <b>Pay to UPI ID</b>.</li><li>Paste <code>${esc(C.UPI_ID)}</code> <button type="button" class="btn ghost" data-copy="${esc(C.UPI_ID)}" style="padding:4px 12px;min-height:0;font-size:var(--t2)">Copy UPI ID</button></li><li>Pay <b>${rs(r.total)}</b> and write <b>${esc(r.ref)}</b> in the note.</li></ol>`}<p style="font-size:var(--t2);color:var(--mute);margin:0">Check that the name shown in your UPI app is ${esc(C.UPI_NAME)} before you pay.</p></div></div>`:''}
     ${['Delivered','Shipped','Replacement sent'].includes(r.status)?`<details id="iss-box" style="border-top:1px solid var(--line);padding-top:12px"><summary style="cursor:pointer;font-weight:700">Problem with this order? Report it</summary>
      <form id="iss" class="co" style="margin-top:10px" novalidate>
-      <label>What went wrong?<select name="reason" style="font:16px var(--body);padding:12px 14px;border:1.5px solid #cfc6b4;border-radius:12px;background:var(--card)"><option value="">Choose one</option><option>Arrived damaged or broken</option><option>Wrong item</option><option>Item missing</option><option>Not delivered yet</option><option>Other</option></select></label>
+      <label>What went wrong?<select name="reason" style="font:var(--t4) var(--body);padding:12px 14px;border:1.5px solid #cfc6b4;border-radius:12px;background:var(--card)"><option value="">Choose one</option><option>Arrived damaged or broken</option><option>Wrong item</option><option>Item missing</option><option>Not delivered yet</option><option>Other</option></select></label>
       <label>Tell us more (optional)<textarea name="details" maxlength="500" placeholder="Which item, what happened..."></textarea></label>
-      <p style="margin:0;font-size:14px">For damaged, wrong or missing items, please also email your <b>unboxing video</b> and photos to <a href="mailto:support@praved.co.in?subject=${encodeURIComponent('Problem with order '+r.ref)}">support@praved.co.in</a> with your order reference, within 48 hours of delivery. See <a href="#/help/returns">Returns and refunds</a>.</p>
-      <p id="iss-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p>
+      <p style="margin:0;font-size:var(--t2)">For damaged, wrong or missing items, please also email your <b>unboxing video</b> and photos to <a href="mailto:support@praved.co.in?subject=${encodeURIComponent('Problem with order '+r.ref)}">support@praved.co.in</a> with your order reference, within 48 hours of delivery. See <a href="#/help/returns">Returns and refunds</a>.</p>
+      <p id="iss-err" role="alert" style="color:#b3261e;margin:0;font-size:var(--t2)"></p>
       <button class="btn full" type="submit">Send problem report</button>
      </form></details>`:''}
-    ${owe&&C.UPI_ID?`<form id="paid" class="co" style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px" novalidate><b>Paid? Tell us so we can ship your order</b><label>UPI reference number (12 digits, shown in your UPI app after paying)<input name="utr" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="e.g. 290500512589"></label><p id="paid-err" role="alert" style="color:#b3261e;margin:0;font-size:14px"></p><button class="btn full" type="submit">I've paid</button></form>`:''}
+    ${owe&&C.UPI_ID?`<form id="paid" class="co" style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px" novalidate><b>Paid? Tell us so we can ship your order</b><label>UPI reference number (12 digits, shown in your UPI app after paying)<input name="utr" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="e.g. 290500512589"></label><p id="paid-err" role="alert" style="color:#b3261e;margin:0;font-size:var(--t2)"></p><button class="btn full" type="submit">I've paid</button></form>`:''}
     ${r.courier||r.tracking?`<p style="margin:0">Courier: ${esc(r.courier)} ${r.tracking?`<a class="btn ghost" href="${esc(r.tracking)}" target="_blank" rel="noopener">Track parcel</a>`:''}</p>`:''}
     ${r.refund?`<p style="margin:0">Refund: <b>${rs(r.refund)}</b>${r.refundRef?' · '+esc(r.refundRef):' · in progress'}</p>`:''}
-    <p style="margin:0;font-size:14px;color:var(--mute)">Questions? Email <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a>. Complaints: <a href="#/help/grievance">Grievance Officer</a>.</p></div>`;
+    <p style="margin:0;font-size:var(--t2);color:var(--mute)">Questions? Email <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a>. Complaints: <a href="#/help/grievance">Grievance Officer</a>.</p></div>`;
    const isf=$('iss');if(isf)isf.addEventListener('submit',ev=>{ev.preventDefault();const reason=isf.elements.reason.value;if(!reason){$('iss-err').textContent='Please choose what went wrong.';return}const ib=isf.querySelector('button');ib.disabled=true;ib.textContent='Sending...';
     api({action:'issue',ref,phone:ph,reason,details:isf.elements.details.value.trim()}).then(x=>{if(!x.ok)throw new Error(x.error);$('iss-box').outerHTML='<p style="margin:0;padding:12px;background:#E2F1E7;border-radius:12px"><b>Thank you, we have your report.</b> We reply within one working day. If you haven\'t yet, please email the unboxing video and photos to <a href="mailto:support@praved.co.in?subject='+encodeURIComponent('Problem with order '+ref)+'">support@praved.co.in</a>.</p>'})
     .catch(er=>{ib.disabled=false;ib.textContent='Send problem report';$('iss-err').textContent=String(er.message)==='busy'?'You have already sent a few reports. Please email support@praved.co.in.':'Could not send that. Please email support@praved.co.in with your order reference.'})});
