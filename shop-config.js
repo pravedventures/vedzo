@@ -15,7 +15,7 @@ window.VEDZO = {
   PAYMENT_MODE: 'order',
 
   // ===== Contact =====
-  EMAIL: 'info@praved.co.in',
+  EMAIL: 'vedzo@praved.co.in',
   // Official WhatsApp number, digits only with country code, e.g. '919800000000'.
   // Leave empty to hide WhatsApp everywhere. Never put a personal number here.
   PHONE: '',
