@@ -16,9 +16,11 @@ window.VEDZO = {
 
   // ===== Contact =====
   EMAIL: 'vedzo@praved.co.in',
-  // Official WhatsApp number, digits only with country code, e.g. '919800000000'.
-  // Leave empty to hide WhatsApp everywhere. Never put a personal number here.
-  PHONE: '',
+  // Company phone number, digits only with country code, e.g. '919800000000'.
+  // Leave empty to hide it everywhere. Never put a personal number here.
+  PHONE: '919035444964',
+  // true = customers can also send orders to this number on WhatsApp. Turn on only when it is on WhatsApp.
+  WHATSAPP: false,
 
   // ===== UPI (optional) =====
   // Business UPI ID, e.g. 'vedzo@okaxis'. Leave empty and the shop says
