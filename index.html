@@ -620,13 +620,13 @@ function renderBag(){
   const viaLink=()=>`<div class="done"><h3>Thank you, ${first}! Your order is ready to send.</h3>
    <p>Your ${via==='wa'?'WhatsApp':'email app'} should have opened with the order filled in. Please press <b>Send</b> there. Your order reference is <code>${ref}</code>.</p>
    <p><a class="btn ${via==='wa'?'wa':''}" href="${esc(url)}">${via==='wa'?'Open WhatsApp again':'Open email again'}</a></p>
-   <p style="font-size:var(--t2)">Email app didn't open? Send the details to <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a> with the reference above.</p>`+next;
+   <p style="font-size:var(--t2)">${via==='wa'?'WhatsApp':'Email app'} didn't open? Send the details to <a href="mailto:${esc(C.EMAIL)}">${esc(C.EMAIL)}</a> with the reference above.</p>`+next;
   const finish=html=>{localStorage.setItem('vedzo-ref',ref);$('tr').elements.ref.value=ref;$('tr').elements.phone.value=d.phone;lastOrder=html;bag={};save();$('bag').innerHTML=lastOrder};
-  if(C.ORDER_API&&via==='mail'){
-   const btn=e.submitter||f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Placing your order...';
+  if(C.ORDER_API){
+   const btn=e.submitter||f.querySelector('[type=submit]');f.querySelectorAll('[type=submit]').forEach(b=>b.disabled=true);btn.textContent='Placing your order...';
    const q={action:'add',ref,name:d.name,phone:d.phone,addr:d.addr,city:d.city,pin:d.pin.trim(),note:[d.email&&'Email: '+d.email,d.note].filter(Boolean).join(' | '),delivery:FEE?del:0,test:TEST?'1':'0',items:JSON.stringify(lines.map(l=>({n:l.p.name,q:l.q,p:l.p.price})))};
    api(q).catch(()=>api(q))
-    .then(r=>{if(!r||!r.ok)throw new Error(r&&r.error);finish(`<div class="done"><h3>Thank you, ${first}! We have your order.</h3>
+    .then(r=>{if(!r||!r.ok)throw new Error(r&&r.error);if(via==='wa'){finish(viaLink());location.href=url;return}finish(`<div class="done"><h3>Thank you, ${first}! We have your order.</h3>
      <p>Your order reference is <code>${ref}</code>. Please note it down or take a screenshot.</p>`+next);scrollTo(0,0)})
     .catch(()=>{finish(viaLink());location.href=url});
    return;

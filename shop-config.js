@@ -19,8 +19,8 @@ window.VEDZO = {
   // Official phone number, digits only with country code. Leave empty to hide it everywhere.
   // Never put a personal number here.
   PHONE: '919035444964',
-  // Set to true once WhatsApp works on this number. It adds the WhatsApp order button and link.
-  WHATSAPP: false,
+  // true = WhatsApp works on this number: shows the WhatsApp order button and link. false hides them.
+  WHATSAPP: true,
 
   // ===== UPI (optional) =====
   // Business UPI ID, e.g. 'vedzo@okaxis'. Leave empty and the shop says
